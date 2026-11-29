@@ -20,6 +20,7 @@ export * from './tiebreaker/tiebreaker';
 export * from './wikiPath/wikiPath';
 export * from './progress/progress';
 export * from './clans/clans';
+export * from './avatars/avatars';
 export * from './i18n/locale';
 export { acceptedAnswersAnyLanguage, localizeQuestion } from './i18n/localizeQuestion';
 export * from './questions/categoryStats';
