@@ -25,6 +25,6 @@ describe('avatar catalog', () => {
     expect(Object.values(AVATAR_RARITY_ODDS).reduce((sum, value) => sum + value, 0)).toBe(100);
     const counts = Object.fromEntries((Object.keys(AVATAR_RARITY_ODDS) as (keyof typeof AVATAR_RARITY_ODDS)[])
       .map((rarity) => [rarity, AVATARS.filter((avatar) => avatar.rarity === rarity).length]));
-    expect(counts).toEqual({ common: 11, rare: 8, epic: 4, legendary: 2 });
+    expect(counts).toEqual({ common: 7, rare: 6, epic: 7, legendary: 5 });
   });
 });
