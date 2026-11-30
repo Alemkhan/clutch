@@ -1,0 +1,7 @@
+# Cloudflare Pages: картинки меняются редко, браузер держит их сутки и не переспрашивает при каждом открытии.
+/avatars/*
+  Cache-Control: public, max-age=86400
+/flags-historic/*
+  Cache-Control: public, max-age=86400
+/flags-other/*
+  Cache-Control: public, max-age=86400
