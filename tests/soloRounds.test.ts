@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_HAMMER_ELAPSED_MS,
   SOLO_ROUND_CAP,
+  localizeQuestion,
   type AsyncMatchRoundInput,
   type Question,
   type SkillResult,
@@ -61,10 +62,10 @@ const environment = (db: TestD1) => ({
   TELEGRAM_MINI_APP_LINK: 'https://t.me/testbot?startapp',
 });
 
-function call(db: TestD1, label: string, path: string, body?: unknown) {
+function call(db: TestD1, label: string, path: string, body?: unknown, locale?: string) {
   return app.request(path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'content-type': 'application/json', authorization: guest(label) },
+    headers: { 'content-type': 'application/json', authorization: guest(label), ...(locale ? { 'X-Clutch-Locale': locale } : {}) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }, environment(db));
 }
@@ -204,6 +205,18 @@ describe('answer option mismatch diagnostics', () => {
     const response = await send(db, 'ann', run.runId, question, {
       selectedAnswer: option.id, selectedText: option.text, optionCount: question.options.length, firstOptionId: question.options[0].id,
     });
+    expect(response.status).toBe(200);
+    expect(mismatchEvents(db)).toEqual([]);
+  });
+
+  it('compares with the option in the player language, not the Russian original', async () => {
+    const db = database();
+    const { run, question } = await startMultipleChoiceRun(db, 'ann');
+    const shown = localizeQuestion(question, 'kk').options[0];
+    expect(shown.text).not.toBe(question.options[0].text);
+    const response = await call(db, 'ann', `/api/solo-runs/${run.runId}/answer`, {
+      roundIndex: 0, questionId: question.id, responseTimeMs: 100, selectedAnswer: shown.id, selectedText: shown.text,
+    }, 'kk');
     expect(response.status).toBe(200);
     expect(mismatchEvents(db)).toEqual([]);
   });

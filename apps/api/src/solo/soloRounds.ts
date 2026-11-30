@@ -158,7 +158,8 @@ async function recordAnswer(
   });
   // Ошибка пишется в журнал игрока ровно один раз: повтор запроса вставку не проходит (inserted = false).
   // Пишем и тренировочные, и дружеские забеги: сервер всё равно показал игроку верный ответ.
-  const mismatch = inserted ? answerOptionMismatch(question, body) : null;
+  // Игрок видел варианты на своём языке: сверяем с ними, а не с русским оригиналом.
+  const mismatch = inserted ? answerOptionMismatch(localizeQuestion(question, requestLocale(c)), body) : null;
   if (mismatch) await reportAnswerDiagnostic(c.env.DB, 'answer_option_mismatch', identity.playerId, run.id, question.id, mismatch);
   if (inserted && !correct) await recordMistake(c.env.DB, identity.playerId, question.id, Date.now());
   return respondWithRound(c, loaded, await listSoloRounds(c.env.DB, run.id), body.roundIndex);
