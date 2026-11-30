@@ -88,6 +88,8 @@ export interface WikiPathBoardEntry extends BoardPlayerFields {
   runId: string;
   /** Пусто у игрока, который скрыл себя (`hidden`): клиент пишет «Игрок». */
   displayName: string;
+  /** Строка самого зрителя: клиент пишет «Ты» и подсвечивает её. */
+  mine?: true;
   clicks: number;
   completedAt: number;
 }

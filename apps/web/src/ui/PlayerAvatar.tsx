@@ -13,7 +13,7 @@ export function PlayerAvatar({ seed, emoji, avatarId, className = '' }: {
   className?: string;
 }) {
   if (avatarId && avatarById(avatarId)) {
-    return <img className={`creature avatar-image ${className}`.trim()} src={avatarImagePath(avatarId)} alt="" loading="lazy" decoding="async" draggable={false} />;
+    return <img className={`creature avatar-image ${className}`.trim()} src={avatarImagePath(avatarId)} alt="" decoding="async" draggable={false} />;
   }
   if (!emoji) return <Creature seed={seed} className={className} />;
   return (

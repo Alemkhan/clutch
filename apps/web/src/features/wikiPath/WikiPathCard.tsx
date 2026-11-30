@@ -39,6 +39,6 @@ export function WikiPathCard({ state, onOpen, onRetry }: WikiPathCardProps) {
       <p className="wp-card-route"><span>{challenge.startTitle}</span><span aria-hidden="true">→</span><span>{challenge.targetTitle}</span></p>
       <p className="wp-card-status">{status}</p>
     </div>
-    <button type="button" className="wp-card-action" onClick={onOpen}>{action}<span aria-hidden="true"> →</span></button>
+    <button type="button" className="wp-card-action" onClick={onOpen}>{action}<span aria-hidden="true">{' '}→</span></button>
   </section>;
 }

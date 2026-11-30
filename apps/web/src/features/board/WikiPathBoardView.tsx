@@ -125,13 +125,13 @@ export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kind
                 ) : (
                   <button
                     type="button"
-                    className="solo-board-row wiki-path-board-row"
+                    className={entry.mine ? 'solo-board-row wiki-path-board-row mine' : 'solo-board-row wiki-path-board-row'}
                     aria-expanded={selectedRunId === entry.runId}
                     onClick={() => setSelectedRunId((current) => current === entry.runId ? null : entry.runId)}
                   >
                     <span className="solo-board-place">{entry.rank}</span>
-                    <span className="solo-board-avatar" aria-hidden="true"><PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} /></span>
-                    <span className="solo-board-name" title={boardName(entry)}>{boardName(entry)}</span>
+                    <span className="solo-board-avatar" aria-hidden="true">{entry.mine && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} />}</span>
+                    <span className="solo-board-name" title={boardName(entry)}>{entry.mine ? t.you : boardName(entry)}</span>
                     <span className="solo-board-score">{wikiPathClicksText(entry.clicks)}</span>
                     <span className="wiki-path-board-chevron" aria-hidden="true">⌄</span>
                   </button>

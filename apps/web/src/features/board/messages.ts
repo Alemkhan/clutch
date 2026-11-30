@@ -66,7 +66,7 @@ export const m = defineMessages({
     tieAnswered: 'Same rounds, ranked higher by “Guesstimate”',
     tieAnswer: 'Make a Guesstimate to rise above ties',
     oneRound: 'one round',
-    toPlace: (place: number, gap: string) => `${gap} to place ${place}`,
+    toPlace: (place: number, gap: string) => `${gap.charAt(0).toUpperCase()}${gap.slice(1)} to place ${place}`,
     placeSuffix: ' place',
     you: 'You',
     youAvatar: 'YOU',

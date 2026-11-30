@@ -162,7 +162,9 @@
 .achievement-title {
   font-size: 12px;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  /* Длинное слово переносится по слогам («Путешест-венник»), а не обрубается на последней букве. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .achievement-meta {

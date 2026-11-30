@@ -4,6 +4,8 @@ import { fetchDailyNotifications, fetchSoloProfile, setDailyNotifications } from
 import { ensureBotCanWrite, getTelegramIdentity } from '../../platform/telegram';
 import { messagesFor, useMessages } from '../../i18n/messages';
 import { m } from './messages';
+import { achievementText } from './achievementText';
+import { useLocale } from '../../i18n/locale';
 
 /** «1 день», «3 дня», «7 дней». */
 export function daysText(count: number): string {
@@ -50,7 +52,8 @@ export function StreakHint({ streak }: { streak: PlayerStreak }) {
   );
 }
 
-export function LevelBar({ level }: { level: PlayerLevel }) {
+/** `note` - памятка, за что даётся опыт: на чужом профиле она ни к чему. */
+export function LevelBar({ level, note = true }: { level: PlayerLevel; note?: boolean }) {
   const t = useMessages(m);
   const percent = Math.round((level.xpIntoLevel / level.xpForLevel) * 100);
   return (
@@ -69,7 +72,7 @@ export function LevelBar({ level }: { level: PlayerLevel }) {
       >
         <span className="level-bar-fill" style={{ width: `${percent}%` }} />
       </div>
-      <p className="level-bar-note">{t.xpNote}</p>
+      {note && <p className="level-bar-note">{t.xpNote}</p>}
     </div>
   );
 }
@@ -83,6 +86,7 @@ export function achievementStatus(achievement: PlayerAchievement): string {
 
 export function AchievementGrid({ achievements }: { achievements: PlayerAchievement[] }) {
   const t = useMessages(m);
+  const locale = useLocale();
   const [selectedId, setSelectedId] = useState<PlayerAchievement['id'] | null>(null);
   const unlocked = achievements.filter((achievement) => achievement.unlocked).length;
   const selected = achievements.find((achievement) => achievement.id === selectedId) ?? null;
@@ -100,7 +104,7 @@ export function AchievementGrid({ achievements }: { achievements: PlayerAchievem
               onClick={() => setSelectedId((current) => (current === achievement.id ? null : achievement.id))}
             >
               <span className="achievement-icon" aria-hidden="true">{achievement.icon}</span>
-              <strong className="achievement-title">{achievement.title}</strong>
+              <strong className="achievement-title">{achievementText(achievement, locale).title}</strong>
               <span className="achievement-meta">
                 {achievement.unlocked ? t.unlocked : achievement.goal > 1 ? `${achievement.value} / ${achievement.goal}` : t.notUnlocked}
               </span>
@@ -117,13 +121,13 @@ export function AchievementGrid({ achievements }: { achievements: PlayerAchievem
             className={`achievement-detail achievement-sheet${selected.unlocked ? ' unlocked' : ''}`}
             role="dialog"
             aria-modal="true"
-            aria-label={selected.title}
+            aria-label={achievementText(selected, locale).title}
             onClick={(event) => event.stopPropagation()}
           >
             <span className="achievement-detail-icon" aria-hidden="true">{selected.icon}</span>
             <div className="achievement-detail-text">
-              <strong>{selected.title}</strong>
-              <p>{selected.description}</p>
+              <strong>{achievementText(selected, locale).title}</strong>
+              <p>{achievementText(selected, locale).description}</p>
               <span className="achievement-detail-status">{achievementStatus(selected)}</span>
             </div>
             <button type="button" className="achievement-sheet-close" aria-label={t.close} onClick={() => setSelectedId(null)}>×</button>

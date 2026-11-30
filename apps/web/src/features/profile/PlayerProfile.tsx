@@ -74,7 +74,7 @@ export function PlayerProfileView({ state, onBack }: { state: PlayerProfileState
               </div>
             </div>
           )}
-          {profile.level && <LevelBar level={profile.level} />}
+          {profile.level && <LevelBar level={profile.level} note={false} />}
           {profile.achievements && <AchievementGrid achievements={profile.achievements} />}
         </>;
       })()}

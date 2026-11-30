@@ -50,7 +50,7 @@ export const m = defineMessages({
     standingRank: (rank: number) => `You're #${rank} today.`,
     standingGap: (rounds: number) => (rounds === 1 ? 'one round' : `${rounds} ${plural('en', rounds, ['round', 'rounds'])}`),
     standingByGuess: 'Those above win on Guesstimate.',
-    standingToNext: (place: number, gap: string) => `${gap} to #${place}.`,
+    standingToNext: (place: number, gap: string) => `${gap.charAt(0).toUpperCase()}${gap.slice(1)} to #${place}.`,
   },
   kk: {
     stepAnswer: 'Дұрыс жауап',

@@ -311,7 +311,10 @@ export function registerWikiPathRoutes(app: Hono<{ Bindings: Env }>): void {
     const shown = ranked.filter((entry) => entry.rank <= visible);
     const profiles = await ensureProfiles(c.env.DB, shown.map((entry) => entry.playerId));
     // Внутренний id игрока наружу не уходит: вместо него публичный id профиля.
-    const entries: WikiPathBoardEntry[] = shown.map(({ playerId, ...entry }) => withBoardPlayer(entry, profiles.get(playerId)));
+    const entries: WikiPathBoardEntry[] = shown.map(({ playerId, ...entry }) => ({
+      ...withBoardPlayer(entry, profiles.get(playerId)),
+      ...(playerId === identity.playerId ? { mine: true as const } : {}),
+    }));
     const own = identity.kind === 'telegram' ? ranked.find((entry) => entry.playerId === identity.playerId) : undefined;
     return c.json({
       challengeId: challenge.id,
