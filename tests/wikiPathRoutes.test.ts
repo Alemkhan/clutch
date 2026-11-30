@@ -213,14 +213,17 @@ describe('Wiki Path daily API', () => {
     expect(board.status).toBe(200);
     expect(await json(board)).toMatchObject({
       challengeId: `fixture-${TODAY}`,
-      entries: [{ rank: 1, playerId: b.playerId, clicks: 2 }, { rank: 1, playerId: a.playerId, clicks: 2 }, { rank: 3, playerId: c.playerId, clicks: 4 }],
+      entries: [{ rank: 1, displayName: b.playerId, clicks: 2 }, { rank: 1, displayName: a.playerId, clicks: 2 }, { rank: 3, displayName: c.playerId, clicks: 4 }],
       ownRank: 1,
     });
     const guestBoard = await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: { authorization: player.authorization } }, env(db));
     expect(guestBoard.status).toBe(200);
     const guestBoardBody = await json(guestBoard);
     expect(guestBoardBody.ownRank).toBeNull();
-    expect(guestBoardBody.entries.map((entry: { playerId: string }) => entry.playerId))
+    // Внутренний id игрока (в нём Telegram id) наружу не уходит - только публичный id профиля.
+    expect(JSON.stringify(guestBoardBody)).not.toContain('"playerId"');
+    expect(guestBoardBody.entries.every((entry: { profileId?: string }) => /^[A-Za-z0-9]{12}$/.test(entry.profileId ?? ''))).toBe(true);
+    expect(guestBoardBody.entries.map((entry: { displayName: string }) => entry.displayName))
       .toEqual([b.playerId, a.playerId, c.playerId]);
   });
 
@@ -314,7 +317,7 @@ describe('Wiki Path daily API', () => {
     });
     const last = players[4]!;
     const board = await json(await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: { authorization: last.authorization } }, env(db)));
-    expect(board.entries.map((entry: { playerId: string }) => entry.playerId)).toEqual(players.slice(0, 3).map((player) => player.playerId));
+    expect(board.entries.map((entry: { displayName: string }) => entry.displayName)).toEqual(players.slice(0, 3).map((player) => player.playerId));
     expect(board).toMatchObject({ ownRank: 5, ownClicks: 23, total: 5, ownGaveUp: false });
   });
 
@@ -416,10 +419,10 @@ describe('Wiki Path languages', () => {
     const viewer = guest('board-viewer');
     const enBoard = await json(await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: withLocale(viewer.authorization, 'en') }, env(db)));
     expect(enBoard).toMatchObject({ challengeId: enId, ownRank: null });
-    expect(enBoard.entries.map((entry: { playerId: string }) => entry.playerId)).toEqual([enA.playerId]);
+    expect(enBoard.entries.map((entry: { displayName: string }) => entry.displayName)).toEqual([enA.playerId]);
     const ruBoard = await json(await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: withLocale(viewer.authorization) }, env(db)));
     expect(ruBoard).toMatchObject({ challengeId: ruId });
-    expect(ruBoard.entries.map((entry: { playerId: string }) => entry.playerId)).toEqual([ruA.playerId, ruB.playerId]);
+    expect(ruBoard.entries.map((entry: { displayName: string }) => entry.displayName)).toEqual([ruA.playerId, ruB.playerId]);
 
     // The board follows the viewer's own run, not the language of the request.
     const ownRu = await json(await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: withLocale(ruB.authorization, 'en') }, env(db)));

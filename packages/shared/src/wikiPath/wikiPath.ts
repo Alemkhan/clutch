@@ -1,3 +1,4 @@
+import type { BoardPlayerFields } from '../solo/soloCompare';
 /** Shared client/server contracts for the daily Wikipedia navigation challenge. */
 
 import type { Locale } from '../i18n/locale';
@@ -82,10 +83,10 @@ export interface WikiPathClickResponse {
   currentPage: WikiPathPage;
 }
 
-export interface WikiPathBoardEntry {
+export interface WikiPathBoardEntry extends BoardPlayerFields {
   rank: number;
   runId: string;
-  playerId: string;
+  /** Пусто у игрока, который скрыл себя (`hidden`): клиент пишет «Игрок». */
   displayName: string;
   clicks: number;
   completedAt: number;
@@ -113,9 +114,7 @@ export interface WikiPathBoardRouteResponse {
 }
 
 /** Assign competition ranks (1, 2, 2, 4) after sorting by fewest clicks. */
-export function rankWikiPathEntries(
-  entries: readonly Omit<WikiPathBoardEntry, 'rank'>[],
-): WikiPathBoardEntry[] {
+export function rankWikiPathEntries<T extends { clicks: number }>(entries: readonly T[]): (T & { rank: number })[] {
   const sorted = entries.map((entry, index) => ({ entry, index }))
     .sort((a, b) => a.entry.clicks - b.entry.clicks || a.index - b.index);
   let rank = 0;

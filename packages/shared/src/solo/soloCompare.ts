@@ -74,7 +74,18 @@ export function invertOutcome(outcome: MyRunOutcome): MyRunOutcome {
 }
 
 /** Строка таблицы результатов соло за сутки. */
-export interface SoloLeaderboardEntry {
+/**
+ * Что таблица знает об игроке, кроме имени: ссылку на его профиль, надетую аватарку и анонимность.
+ * Скрывшийся игрок приходит без имени, профиля, клана и аватарки - место остаётся, человек нет.
+ */
+export interface BoardPlayerFields {
+  /** Публичный id для `/api/players/:id`; внутренний id игрока наружу не уходит. */
+  profileId?: string;
+  avatarId?: string;
+  hidden?: true;
+}
+
+export interface SoloLeaderboardEntry extends BoardPlayerFields {
   /**
    * Место в таблице дня. Ничья делит место: равные круги и равная прикидка «На глазок» (или оба без
    * неё) дают один номер, нумерация соревновательная (1, 2, 2, 4).

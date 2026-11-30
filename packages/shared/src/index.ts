@@ -21,6 +21,7 @@ export * from './wikiPath/wikiPath';
 export * from './progress/progress';
 export * from './clans/clans';
 export * from './avatars/avatars';
+export * from './economy/economy';
 export * from './i18n/locale';
 export { acceptedAnswersAnyLanguage, localizeQuestion } from './i18n/localizeQuestion';
 export * from './questions/categoryStats';

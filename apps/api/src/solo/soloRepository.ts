@@ -17,6 +17,7 @@ import {
 } from '@clutch/shared';
 import { currentMiniGameConfigJson } from './repository';
 import { findTiebreakAnswer } from '../tiebreaker/tiebreakerRepository';
+import { ensureProfiles, withBoardPlayer } from '../economy/profiles';
 
 /** Забег стартует с записью соперника как темпом (или без неё); сама запись забег не завершает. */
 export async function createSoloRun(db: D1Database, input: {
@@ -274,19 +275,22 @@ export async function soloLeaderboard(
 ): Promise<{ entries: SoloLeaderboardEntry[]; total: number }> {
   const result = await db.prepare(`${BOARD_CTE}
     SELECT p.place AS rank, p.display_name AS displayName, p.solo_score AS soloScore, p.set_par AS setPar,
-           p.rounds_played AS roundsPlayed, p.completed_at AS completedAt, cl.emoji AS clanEmoji, p.total AS total
+           p.rounds_played AS roundsPlayed, p.completed_at AS completedAt, cl.emoji AS clanEmoji, p.total AS total,
+           p.player_id AS playerId
     FROM placed p
     LEFT JOIN clan_members cm ON cm.player_id = p.player_id
     LEFT JOIN clans cl ON cl.emoji_key = cm.emoji_key
     ORDER BY p.place ASC, p.completed_at ASC, p.id ASC
     LIMIT ?6
-  `).bind(category, rulesVersion, from, to, dateKey, SOLO_BOARD_LIMIT).all<SoloLeaderboardEntry & { clanEmoji: string | null; total: number }>();
+  `).bind(category, rulesVersion, from, to, dateKey, SOLO_BOARD_LIMIT)
+    .all<SoloLeaderboardEntry & { clanEmoji: string | null; total: number; playerId: string }>();
   const total = result.results[0]?.total ?? 0;
   const visible = publicBoardPlaces(total);
-  // Эмодзи клана - аватар игрока в таблице; без клана поле не отдаётся.
-  const entries = result.results
-    .filter((row) => row.rank <= visible)
-    .map(({ clanEmoji, total: _total, ...entry }) => (clanEmoji ? { ...entry, clanEmoji } : entry));
+  const shown = result.results.filter((row) => row.rank <= visible);
+  const profiles = await ensureProfiles(db, shown.map((row) => row.playerId));
+  // Эмодзи клана - аватар игрока в таблице; без клана поле не отдаётся. Id игрока наружу не уходит.
+  const entries = shown.map(({ clanEmoji, total: _total, playerId, ...entry }) =>
+    withBoardPlayer(clanEmoji ? { ...entry, clanEmoji } : entry, profiles.get(playerId)));
   return { entries, total };
 }
 

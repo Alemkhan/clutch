@@ -28,6 +28,11 @@ const DELETED_TABLES = [
   'daily_notification_deliveries',
   'announcement_deliveries',
   'wiki_path_runs',
+  // Профиль, клатчи и аватарки. Экземпляр лимитированной освобождается и снова может выпасть.
+  'player_profiles',
+  'coin_ledger',
+  'player_avatars',
+  'avatar_spins',
 ] as const;
 
 export interface DeletedAccountSummary {

@@ -86,6 +86,7 @@ describe('account deletion', () => {
       'top_ten_notices', 'daily_notification_deliveries', 'announcement_deliveries', 'wiki_path_runs',
       'match_runs', 'last_stand_runs', 'group_challenge_entries', 'group_challenges', 'rematch_invites',
       'clans', 'clan_members',
+      'player_profiles', 'coin_ledger', 'player_avatars', 'avatar_spins',
     ]);
     const tables = (db.sqlite.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as Array<{ name: string }>)
       .filter(({ name }) => (db.sqlite.prepare(`PRAGMA table_info(${name})`).all() as Array<{ name: string }>)

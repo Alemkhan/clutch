@@ -16,6 +16,7 @@ import {
 import { resolveRequestIdentity, type RequestIdentity } from '../auth/identity';
 import type { Env } from '../env';
 import { readJsonBody } from '../http/jsonBody';
+import { ensureProfiles, withBoardPlayer } from '../economy/profiles';
 import { requestLocale } from '../http/locale';
 import { checkRateLimit, RATE_LIMIT_PERIOD_SECONDS } from '../http/rateLimit';
 import { fetchWikiPage, fetchWikiRevision, WikiPageError, type WikiPageSnapshot } from './wikiPages';
@@ -307,7 +308,10 @@ export function registerWikiPathRoutes(app: Hono<{ Bindings: Env }>): void {
     })));
     // Все видят только лучшую половину (от 3 до 10 мест); своё место игрок видит всегда.
     const visible = publicBoardPlaces(ranked.length);
-    const entries: WikiPathBoardEntry[] = ranked.filter((entry) => entry.rank <= visible);
+    const shown = ranked.filter((entry) => entry.rank <= visible);
+    const profiles = await ensureProfiles(c.env.DB, shown.map((entry) => entry.playerId));
+    // Внутренний id игрока наружу не уходит: вместо него публичный id профиля.
+    const entries: WikiPathBoardEntry[] = shown.map(({ playerId, ...entry }) => withBoardPlayer(entry, profiles.get(playerId)));
     const own = identity.kind === 'telegram' ? ranked.find((entry) => entry.playerId === identity.playerId) : undefined;
     return c.json({
       challengeId: challenge.id,
@@ -335,6 +339,7 @@ export function registerWikiPathRoutes(app: Hono<{ Bindings: Env }>): void {
     if (!path || path.length !== run.clicks + 1) return c.json({ error: 'Stored Wiki Path run is invalid.' }, 409);
     const titles = await pathTitles(c.env.DB, run.challenge_id, path);
     if (!titles) return c.json({ error: 'Stored Wiki Path route is incomplete.' }, 409);
-    return c.json({ runId: run.id, displayName: run.display_name, clicks: run.clicks, titles } satisfies WikiPathBoardRouteResponse);
+    const author = (await ensureProfiles(c.env.DB, [run.player_id])).get(run.player_id);
+    return c.json({ runId: run.id, displayName: author?.hidden ? '' : run.display_name, clicks: run.clicks, titles } satisfies WikiPathBoardRouteResponse);
   });
 }

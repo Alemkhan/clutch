@@ -239,9 +239,9 @@ describe('the shared Wiki Path board tab', () => {
       challengeId: 'wiki-2026-10-21',
       ownRank: 2,
       entries: [
-        { rank: 1, runId: 'run-1', playerId: 'telegram:1', displayName: 'Аня', clicks: 5, completedAt: 1 },
-        { rank: 2, runId: 'run-2', playerId: 'telegram:2', displayName: 'Бек', clicks: 7, completedAt: 2 },
-        { rank: 2, runId: 'run-3', playerId: 'telegram:3', displayName: 'Алем', clicks: 7, completedAt: 3 },
+        { rank: 1, runId: 'run-1', profileId: 'p1', displayName: 'Аня', clicks: 5, completedAt: 1 },
+        { rank: 2, runId: 'run-2', profileId: 'p2', displayName: 'Бек', clicks: 7, completedAt: 2 },
+        { rank: 2, runId: 'run-3', profileId: 'p3', displayName: 'Алем', clicks: 7, completedAt: 3 },
       ],
       ...patch,
     },
