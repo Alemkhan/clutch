@@ -206,7 +206,7 @@ export const m = defineMessages({
     newSetIn: (hours: number) => `Жаңа жинақ ${hours} сағаттан кейін`,
     resetSoon: 'бір сағатқа жетпей',
     resetIn: (hours: number) => `${hours} сағаттан кейін`,
-    resetLabel: (when: string) => `${when} нөлденеді · Алматы уақытымен түн ортасы`,
+    resetLabel: (when: string) => `${when} нөлденеді · Алматы, 00:00`,
     howEveryoneAnswered: 'Барлығы қалай жауап берді',
     you: 'сен',
     under: 'кемітті',

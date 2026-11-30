@@ -75,6 +75,6 @@ export const m = defineMessages({
     standingRank: (rank: number) => `Бүгін сен ${rank}-орындасың.`,
     standingGap: (rounds: number) => (rounds === 1 ? 'бір айналым' : `${rounds} ${plural('kk', rounds, ['айналым'])}`),
     standingByGuess: 'Жоғарыдағылар «Көзмөлшер» бойынша озды.',
-    standingToNext: (place: number, gap: string) => `${place}-орынға дейін: ${gap}.`,
+    standingToNext: (place: number, gap: string) => `${place}-орынға: ${gap}.`,
   },
 });

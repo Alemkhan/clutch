@@ -53,7 +53,7 @@ export const m = defineMessages({
     reminderSaving: 'Turning on…',
     reminderButton: 'Remind me daily',
     telegramTitle: 'Play in Telegram',
-    telegramText: 'Your progress is saved, your name shows on the leaderboard, and the bot reminds you of new sets.',
+    telegramText: 'Keep your progress, get on the leaderboard and get daily reminders.',
   },
   kk: {
     days: (n: number) => `${n} ${plural('kk', n, ['күн'])}`,
