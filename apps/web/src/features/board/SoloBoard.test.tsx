@@ -73,11 +73,11 @@ describe('the day board', () => {
     expect(html).not.toContain('0.875');
   });
 
-  it('shows my own result softly when my place is hidden from others', () => {
-    const html = render(ready({ entries: [entry('Ann', 7)], total: 140, you: standing() }));
-    // 37-е из 140 - ниже общей половины: номер не показываем, только долю обойдённых.
-    expect(html).not.toMatch(/solo-board-you-rank">37</);
-    expect(html).toContain('Лучше 74% игроков<');
+  it('shows my own result softly when my place is past the 50 shown to everyone', () => {
+    const html = render(ready({ entries: [entry('Ann', 7)], total: 140, you: standing({ rank: 61 }) }));
+    // 61-е из 140 - за пределами первых 50: номер не показываем, только долю обойдённых.
+    expect(html).not.toMatch(/solo-board-you-rank">61</);
+    expect(html).toContain('Лучше 57% игроков<');
     expect(html).toContain('Это место видишь только ты');
     // Попытка дня сыграна: таблица зовёт в дуэль, а не во второй забег дня.
     expect(html).toMatch(/cta-btn solo-board-play">Дуэль</);

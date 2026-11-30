@@ -305,7 +305,7 @@ describe('Wiki Path daily API', () => {
     expect(profile.level.totalXp).toBe(5);
   });
 
-  it('shows everyone only the better half of the board, and the player their own result', async () => {
+  it('shows everyone the whole board, and the player their own result', async () => {
     vi.useFakeTimers({ now: NOON, toFake: ['Date'] });
     const db = database(); addChallenge(db);
     const players = await Promise.all([4001, 4002, 4003, 4004, 4005].map((id) => telegram(id)));
@@ -317,7 +317,7 @@ describe('Wiki Path daily API', () => {
     });
     const last = players[4]!;
     const board = await json(await app.request(`/api/wiki-path/board?date=${TODAY}`, { headers: { authorization: last.authorization } }, env(db)));
-    expect(board.entries.map((entry: { displayName: string }) => entry.displayName)).toEqual(players.slice(0, 3).map((player) => player.playerId));
+    expect(board.entries.map((entry: { displayName: string }) => entry.displayName)).toEqual(players.map((player) => player.playerId));
     expect(board).toMatchObject({ ownRank: 5, ownClicks: 23, total: 5, ownGaveUp: false });
   });
 
