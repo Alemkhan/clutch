@@ -6,7 +6,7 @@ import { categoryName, finishedText, roundsShort, soloRoundsText } from '../myRu
 import { ScreenHeader } from '../../ui/ScreenHeader';
 import { resetLabel } from '../tiebreaker/tiebreakerClock';
 import { PlayerAvatar } from '../../ui/PlayerAvatar';
-import { displayPlayerName } from '../../i18n/playerName';
+import { BoardRow, boardName } from './BoardRow';
 export type SoloBoardState =
   | { status: 'loading' }
   | { status: 'error' }
@@ -23,6 +23,8 @@ interface SoloBoardViewProps {
   onRetry: () => void;
   onPlay: (category: CategoryId, mode: SoloMode) => void;
   kindSwitch?: ReactNode;
+  /** Открыть профиль игрока из строки таблицы. */
+  onOpenProfile?: (profileId: string) => void;
 }
 export function standingHint(standing: SoloLeaderboardStanding): string {
   const t = messagesFor(m);
@@ -46,7 +48,7 @@ function privateStandingHint(standing: SoloLeaderboardStanding): string {
   return percent ? t.betterThan(percent) : t.finishCounted;
 }
 
-export function SoloBoardView({ state, msLeft, category, onCategory, onBack, onRetry, onPlay, kindSwitch }: SoloBoardViewProps) {
+export function SoloBoardView({ state, msLeft, category, onCategory, onBack, onRetry, onPlay, kindSwitch, onOpenProfile }: SoloBoardViewProps) {
   const t = useMessages(m);
   // Попытка забега дня одна: сыгравшего таблица зовёт в дуэль, а не во второй забег дня.
   const played = state.status === 'ready' && (state.board.you !== null || state.board.dailyAttempt === 'completed');
@@ -132,17 +134,19 @@ export function SoloBoardView({ state, msLeft, category, onCategory, onBack, onR
                   const mine = state.board.you !== null
                     && state.board.you.rank === entry.rank
                     && state.board.you.entry.completedAt === entry.completedAt
-                    && state.board.you.entry.displayName === entry.displayName;
+                    && (entry.hidden || state.board.you.entry.displayName === entry.displayName);
                   return (
-                    <li
+                    <BoardRow
                       key={`${entry.completedAt}-${entry.displayName}-${index}`}
                       className={mine ? 'solo-board-row mine' : 'solo-board-row'}
+                      profileId={mine ? undefined : entry.profileId}
+                      onOpenProfile={onOpenProfile}
                     >
                       <span className="solo-board-place">{entry.rank}</span>
-                      <span className="solo-board-avatar" aria-hidden="true">{mine && !entry.clanEmoji ? t.youAvatar : <PlayerAvatar seed={entry.displayName} emoji={entry.clanEmoji} />}</span>
-                      <span className="solo-board-name" title={displayPlayerName(entry.displayName)}>{mine ? t.you : displayPlayerName(entry.displayName)}</span>
+                      <span className="solo-board-avatar" aria-hidden="true">{mine && !entry.clanEmoji && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} emoji={entry.clanEmoji} avatarId={entry.avatarId} />}</span>
+                      <span className="solo-board-name" title={boardName(entry)}>{mine ? t.you : boardName(entry)}</span>
                       <span className="solo-board-score">{roundsShort(entry.roundsPlayed)}</span>
-                    </li>
+                    </BoardRow>
                   );
                 })}
               </ol>

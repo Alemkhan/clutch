@@ -36,6 +36,7 @@
 @import './features/whatsNew/whatsNew.css';
 @import './features/language/language.css';
 @import './features/clans/clans.css';
+@import './features/avatars/avatars.css';
 /* Визуальный стиль приложения (светлые меню с фиолетовой шапкой, тёмные игровые экраны). Подключается последним. */
 @import './styles/theme/menus.css';
 @import './styles/theme/game.css';

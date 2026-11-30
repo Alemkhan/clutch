@@ -6,8 +6,9 @@ import { useEffect, useState } from 'react';
 import { fetchWikiPathBoardRoute } from '../../platform/api';
 import { ScreenHeader } from '../../ui/ScreenHeader';
 import { resetLabel } from '../tiebreaker/tiebreakerClock';
-import { Creature } from '../../ui/Creature';
-import { displayPlayerName } from '../../i18n/playerName';
+import { PlayerAvatar } from '../../ui/PlayerAvatar';
+import { boardName } from './BoardRow';
+import { m as avatarMessages } from '../avatars/messages';
 export type WikiPathBoardState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; board: WikiPathBoardResponse };
 type WikiPathRouteState = { status: 'idle' } | { status: 'loading' } | { status: 'error' } | { status: 'ready'; route: WikiPathBoardRouteResponse };
 export function wikiPathClicksText(clicks: number): string {
@@ -49,15 +50,17 @@ function WikiPathYou({ board, onPlay }: { board: WikiPathBoardResponse; onPlay: 
   </div>;
 }
 
-export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kindSwitch }: {
+export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kindSwitch, onOpenProfile }: {
   state: WikiPathBoardState;
   msLeft: number;
   onBack: () => void;
   onRetry: () => void;
   onPlay: () => void;
   kindSwitch?: ReactNode;
+  onOpenProfile?: (profileId: string) => void;
 }) {
   const t = useMessages(m);
+  const a = useMessages(avatarMessages);
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
   const [routeState, setRouteState] = useState<WikiPathRouteState>({ status: 'idle' });
   const [routeAttempt, setRouteAttempt] = useState(0);
@@ -102,12 +105,23 @@ export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kind
             {state.board.entries.map((entry) => (
               <li key={entry.runId} className="wiki-path-board-item">
                 {state.board.ownRank === null && !state.board.ownGaveUp ? (
-                  <div className="solo-board-row">
-                    <span className="solo-board-place">{entry.rank}</span>
-                    <span className="solo-board-avatar" aria-hidden="true"><Creature seed={entry.displayName} /></span>
-                    <span className="solo-board-name" title={displayPlayerName(entry.displayName)}>{displayPlayerName(entry.displayName)}</span>
-                    <span className="solo-board-score">{wikiPathClicksText(entry.clicks)}</span>
-                  </div>
+                  entry.profileId && onOpenProfile ? (
+                    <button type="button" className="solo-board-row wiki-path-board-row" onClick={() => onOpenProfile(entry.profileId!)}>
+                      <span className="solo-board-place">{entry.rank}</span>
+                      <span className="solo-board-avatar" aria-hidden="true"><PlayerAvatar seed={entry.displayName} avatarId={entry.avatarId} /></span>
+                      <span className="solo-board-name" title={boardName(entry)}>{boardName(entry)}</span>
+                      <span className="solo-board-score">{wikiPathClicksText(entry.clicks)}</span>
+                      <span className="visually-hidden">{a.openProfile}</span>
+                      <span className="wiki-path-board-chevron" aria-hidden="true">›</span>
+                    </button>
+                  ) : (
+                    <div className="solo-board-row">
+                      <span className="solo-board-place">{entry.rank}</span>
+                      <span className="solo-board-avatar" aria-hidden="true"><PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} /></span>
+                      <span className="solo-board-name" title={boardName(entry)}>{boardName(entry)}</span>
+                      <span className="solo-board-score">{wikiPathClicksText(entry.clicks)}</span>
+                    </div>
+                  )
                 ) : (
                   <button
                     type="button"
@@ -116,8 +130,8 @@ export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kind
                     onClick={() => setSelectedRunId((current) => current === entry.runId ? null : entry.runId)}
                   >
                     <span className="solo-board-place">{entry.rank}</span>
-                    <span className="solo-board-avatar" aria-hidden="true"><Creature seed={entry.displayName} /></span>
-                    <span className="solo-board-name" title={displayPlayerName(entry.displayName)}>{displayPlayerName(entry.displayName)}</span>
+                    <span className="solo-board-avatar" aria-hidden="true"><PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} /></span>
+                    <span className="solo-board-name" title={boardName(entry)}>{boardName(entry)}</span>
                     <span className="solo-board-score">{wikiPathClicksText(entry.clicks)}</span>
                     <span className="wiki-path-board-chevron" aria-hidden="true">⌄</span>
                   </button>
@@ -130,9 +144,12 @@ export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kind
                       <button type="button" className="ghost-btn" onClick={() => setRouteAttempt((value) => value + 1)}>{t.retry}</button>
                     </>}
                     {routeState.status === 'ready' && (
-                      <ol aria-label={t.routeLabel(routeState.route.displayName)}>
+                      <ol aria-label={t.routeLabel(routeState.route.displayName || a.hiddenPlayer)}>
                         {routeState.route.titles.map((title, index) => <li key={`${index}-${title}`}>{title}</li>)}
                       </ol>
+                    )}
+                    {entry.profileId && onOpenProfile && (
+                      <button type="button" className="ghost-btn" onClick={() => onOpenProfile(entry.profileId!)}>{a.openProfile} ›</button>
                     )}
                   </div>
                 )}

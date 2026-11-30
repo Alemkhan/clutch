@@ -1,0 +1,259 @@
+/* Аватарки, коллекция и крутилка. Цвета редкостей - как на превью: серый, синий, фиолетовый, золото. */
+.avatar-image {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.collection-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+.collection-balance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.collection-coins {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.collection-count,
+.collection-hint {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.collection-hint {
+  margin: 0;
+}
+
+.spin-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 12px;
+  border-radius: 20px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.spin-face {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 128px;
+  height: 128px;
+  border: 4px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text-dim);
+}
+
+.spin-face.spinning {
+  filter: blur(1px) brightness(1.1);
+}
+
+.spin-face.rarity-common { border-color: var(--rarity-common); }
+.spin-face.rarity-rare { border-color: var(--rarity-rare); }
+.spin-face.rarity-epic { border-color: var(--rarity-epic); box-shadow: 0 0 24px rgba(178, 120, 255, 0.55); }
+.spin-face.rarity-legendary { border-color: var(--rarity-legendary); box-shadow: 0 0 32px rgba(255, 196, 61, 0.7); }
+
+.spin-stage.reveal .spin-face {
+  animation: spin-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes spin-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-stage.reveal .spin-face { animation: none; }
+}
+
+.spin-name {
+  font-size: 18px;
+}
+
+.spin-rarity,
+.section-heading.rarity-common { color: var(--rarity-common); }
+.spin-rarity.rarity-rare,
+.section-heading.rarity-rare { color: var(--rarity-rare); }
+.spin-rarity.rarity-epic,
+.section-heading.rarity-epic { color: var(--rarity-epic); }
+.spin-rarity.rarity-legendary,
+.section-heading.rarity-legendary { color: var(--rarity-legendary); }
+
+.spin-rarity {
+  font-weight: 800;
+}
+
+.spin-note {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.spin-btn {
+  width: 100%;
+}
+
+.collection-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.collection-tile strong {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-tile:disabled {
+  cursor: default;
+}
+
+.collection-tile.on {
+  border-color: var(--accent);
+}
+
+.collection-pic {
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--rarity-common);
+  border-radius: 50%;
+}
+
+.collection-tile.rarity-rare .collection-pic { border-color: var(--rarity-rare); }
+.collection-tile.rarity-epic .collection-pic { border-color: var(--rarity-epic); }
+.collection-tile.rarity-legendary .collection-pic { border-color: var(--rarity-legendary); }
+
+/* Ещё не выбитая: силуэт без деталей, чтобы было что хотеть, но не всё видно заранее. */
+.collection-tile.locked .collection-pic img {
+  filter: grayscale(1) brightness(0.35) blur(2px);
+}
+
+.collection-tile.locked strong {
+  color: var(--text-dim);
+}
+
+.collection-meta {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.collection-meta.on {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.profile-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-wallet strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.profile-wallet span {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.profile-limited {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-limited li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.profile-limited .collection-pic {
+  width: 36px;
+  height: 36px;
+  border-width: 2px;
+}
+
+.board-item + .board-item {
+  border-top: 1px solid var(--line);
+}
+
+.board-row-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.board-row-chevron {
+  flex: none;
+  color: var(--text-dim);
+}

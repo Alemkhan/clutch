@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { SoloProfileResponse } from '@clutch/shared';
-import { deleteAccount, fetchDailyNotifications, fetchSoloProfile, setDailyNotifications } from '../../platform/api';
+import type { SoloProfileResponse, WalletResponse } from '@clutch/shared';
+import { deleteAccount, fetchDailyNotifications, fetchSoloProfile, fetchWallet, setDailyNotifications, setProfileVisibility } from '../../platform/api';
+import { Collection } from '../avatars/Collection';
+import { m as avatarMessages } from '../avatars/messages';
 import { soloRoundsText } from '../myRuns/myRunsView';
 import { ensureBotCanWrite, getTelegramIdentity } from '../../platform/telegram';
 import { AchievementGrid, daysText, LevelBar } from '../progress/Progress';
@@ -28,6 +30,10 @@ interface ProfileViewProps {
   clanEmoji?: string | null;
   /** Открыть клан (или выбор эмодзи). */
   onClan?: () => void;
+  /** Клатчи, коллекция и анонимность; нет, пока не загрузились. */
+  wallet?: WalletResponse | null;
+  onCollection?: () => void;
+  onVisibility?: (visible: boolean) => Promise<void>;
 }
 
 type DailySettingState = 'loading' | 'on' | 'off' | 'saving' | 'error';
@@ -81,6 +87,26 @@ export function DailyNotificationsToggle() {
   </>;
 }
 
+/** «Показывать меня другим»: выключено - в таблицах «Игрок», профиль не открывается. */
+export function VisibilityToggle({ visible, onChange }: { visible: boolean; onChange: (visible: boolean) => Promise<void> }) {
+  const a = useMessages(avatarMessages);
+  const t = useMessages(m);
+  const [state, setState] = useState<'idle' | 'saving' | 'error'>('idle');
+  const change = () => {
+    if (state === 'saving') return;
+    setState('saving');
+    onChange(!visible).then(() => setState('idle'), () => setState('error'));
+  };
+  return <>
+    <button type="button" className="sound-toggle-row" aria-pressed={visible} aria-label={a.visibleAria(visible)} disabled={state === 'saving'} onClick={change}>
+      <span className="sound-toggle-title" aria-hidden="true">{a.visibleTitle}</span>
+      <span className="sound-toggle-state" aria-hidden="true">{state === 'saving' ? '…' : visible ? t.on : t.off}</span>
+    </button>
+    <p className="profile-tag">{a.visibleHint}</p>
+    {state === 'error' && <p className="profile-setting-error" role="alert">{t.saveError}</p>}
+  </>;
+}
+
 type DeleteState = 'idle' | 'confirm' | 'deleting' | 'error';
 
 /** Удаление аккаунта: требование App Store и Google Play. Два шага, чтобы не стереть случайным тапом. */
@@ -117,15 +143,16 @@ export function DeleteAccountSection({ onDeleted = () => window.location.reload(
   );
 }
 
-export function ProfileView({ playerName, state, onRetry, telegram = false, clanEmoji = null, onClan }: ProfileViewProps) {
+export function ProfileView({ playerName, state, onRetry, telegram = false, clanEmoji = null, onClan, wallet = null, onCollection, onVisibility }: ProfileViewProps) {
   const t = useMessages(m);
   const c = useMessages(clanMessages);
+  const a = useMessages(avatarMessages);
   const empty = state.status === 'ready' && state.profile.completedRuns === 0;
 
   return (
     <section className="profile-screen root-tab">
       <div className="profile-head">
-        <span className="profile-avatar" aria-hidden="true"><PlayerAvatar seed={playerName} emoji={clanEmoji} /></span>
+        <span className="profile-avatar" aria-hidden="true"><PlayerAvatar seed={playerName} emoji={clanEmoji} avatarId={wallet?.equipped} /></span>
         <h1 className="profile-name">{playerName}</h1>
         <p className="profile-tag">{t.tag}</p>
         {onClan && (
@@ -134,6 +161,13 @@ export function ProfileView({ playerName, state, onRetry, telegram = false, clan
           </button>
         )}
       </div>
+
+      {wallet && onCollection && (
+        <button type="button" className="profile-wallet" onClick={onCollection}>
+          <strong>🪙 {a.coins(wallet.balance)}</strong>
+          <span>{a.openCollection} · {a.collectionCount(wallet.avatars.filter((item) => item.owned).length, wallet.avatars.length)} ›</span>
+        </button>
+      )}
 
       {state.status === 'loading' && (
         <div className="matchmaking-loading" role="status"><span /> {t.loading}</div>
@@ -186,6 +220,7 @@ export function ProfileView({ playerName, state, onRetry, telegram = false, clan
       <RegionSetting />
       <h2 className="section-heading">{t.settings}</h2>
       <SoundToggle variant="profile" />
+      {wallet && onVisibility && <VisibilityToggle visible={wallet.visible} onChange={onVisibility} />}
       {telegram
         ? <DailyNotificationsToggle />
         : <p className="profile-tag">{t.telegramOnly}</p>}
@@ -215,6 +250,19 @@ export function Profile({ onClan }: { onClan?: () => void } = {}) {
     setRequestKey((key) => key + 1);
   }, []);
 
+  const [wallet, setWallet] = useState<WalletResponse | null>(null);
+  const [collectionOpen, setCollectionOpen] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    // Кошелёк необязателен для профиля: без него просто нет карточки клатчей.
+    fetchWallet(controller.signal).then(setWallet, () => undefined);
+    return () => controller.abort();
+  }, [requestKey]);
+  const changeVisibility = useCallback(async (visible: boolean) => {
+    await setProfileVisibility(visible);
+    setWallet((current) => (current ? { ...current, visible } : current));
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     fetchSoloProfile(controller.signal).then(
@@ -226,8 +274,14 @@ export function Profile({ onClan }: { onClan?: () => void } = {}) {
     return () => controller.abort();
   }, [requestKey]);
 
+  if (collectionOpen && wallet) {
+    return <Collection wallet={wallet} onWallet={setWallet} onBack={() => setCollectionOpen(false)} />;
+  }
   return (
     <ProfileView
+      wallet={wallet}
+      onCollection={() => setCollectionOpen(true)}
+      onVisibility={changeVisibility}
       playerName={playerName}
       state={state}
       onRetry={retry}

@@ -64,6 +64,11 @@
   --shadow-sm: 0 6px 16px rgba(6, 3, 26, 0.3);
   /* «Объёмные» кнопки: цвет и нижняя кромка. */
   --accent: #ffc94d;
+  /* Редкости аватарок: серый, синий, фиолетовый, золото. */
+  --rarity-common: #a9a6b9;
+  --rarity-rare: #5aaaff;
+  --rarity-epic: #b278ff;
+  --rarity-legendary: #ffc43d;
   --accent-edge: #e39a26;
   --on-accent: #2a1b5c;
   --violet: #8b6cf6;

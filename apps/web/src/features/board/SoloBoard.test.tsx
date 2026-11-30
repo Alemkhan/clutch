@@ -53,6 +53,16 @@ describe('the day board', () => {
     expect(html).toContain('Языки');
   });
 
+  it('shows the worn avatar, opens a public profile, and keeps a hidden player nameless', () => {
+    const hidden = { ...entry('', 6), hidden: true as const };
+    const bob = { ...entry('Боб', 7, 8, 2), profileId: 'Abcdefgh2345', avatarId: 'walter' };
+    const html = renderToStaticMarkup(<SoloBoardView state={ready({ entries: [hidden, bob] })} msLeft={1000} category="general" {...handlers} onOpenProfile={vi.fn()} />);
+    expect(html).toContain('/avatars/walter.jpg');
+    expect(html).toContain('Профиль игрока');
+    expect(html.match(/board-row-button/g)).toHaveLength(1);
+    expect(html).toContain('>Игрок<');
+  });
+
   it('lists the top with places and rounds, not raw scores', () => {
     const html = render(ready({ entries: [entry('Ann', 7), entry('Боб', 9)] }));
     expect(html).toContain('Ann');

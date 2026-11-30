@@ -7,6 +7,7 @@ import { BoardKindSwitch, type BoardKind } from './BoardKindSwitch';
 import { SoloBoardView, type SoloBoardState } from './DailyBoardView';
 import { DuelBoardView, type DuelBoardState } from './DuelBoardView';
 import { WikiPathBoardView, type WikiPathBoardState } from './WikiPathBoardView';
+import { PlayerProfile } from '../profile/PlayerProfile';
 export { SoloBoardView, standingHint, type SoloBoardState } from './DailyBoardView';
 export { BoardKindSwitch, type BoardKind } from './BoardKindSwitch';
 export { DuelBoardView, duelRecord, type DuelBoardState } from './DuelBoardView';
@@ -26,6 +27,8 @@ export function SoloBoard({ onBack, onPlay, onWikiPath, initialKind = 'daily' }:
   const [wikiPath, setWikiPath] = useState<WikiPathBoardState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const msLeft = useDayCountdown();
+  // Профиль игрока из строки таблицы: открывается поверх, «Назад» возвращает на ту же вкладку.
+  const [profileId, setProfileId] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,6 +51,7 @@ export function SoloBoard({ onBack, onPlay, onWikiPath, initialKind = 'daily' }:
     return () => controller.abort();
   }, [kind, category, attempt]);
 
+  if (profileId) return <PlayerProfile profileId={profileId} onBack={() => setProfileId(null)} />;
   const kindSwitch = <BoardKindSwitch kind={kind} onKind={setKind} />;
   const retry = () => setAttempt((value) => value + 1);
   if (kind === 'duels') {
@@ -71,6 +75,7 @@ export function SoloBoard({ onBack, onPlay, onWikiPath, initialKind = 'daily' }:
         onRetry={retry}
         onPlay={onWikiPath}
         kindSwitch={kindSwitch}
+        onOpenProfile={setProfileId}
       />
     );
   }
@@ -84,6 +89,7 @@ export function SoloBoard({ onBack, onPlay, onWikiPath, initialKind = 'daily' }:
       onRetry={retry}
       onPlay={onPlay}
       kindSwitch={kindSwitch}
+      onOpenProfile={setProfileId}
     />
   );
 }
