@@ -286,6 +286,19 @@ describe('the shared Wiki Path board tab', () => {
     expect(html).toContain('Ты ещё не завершил');
     expect(html).toMatch(/cta-btn solo-board-play">Вики-путь</);
     expect(html).toContain('Заверши маршрут, чтобы посмотреть пути других игроков.');
-    expect(html).not.toContain('aria-expanded=');
+    // Переходы - своя кнопка; маршрут закрыт, пока свой не пройден, но профиль не подменяет её.
+    expect(html).toContain('class="wiki-path-board-clicks" aria-expanded="false"');
+  });
+
+  it('opens the profile from the name and the route from the clicks, as two separate buttons', () => {
+    const board = wikiBoard({ ownRank: 2 });
+    const entries = board.status === 'ready'
+      ? board.board.entries.map((entry, index) => ({ ...entry, profileId: `Abcdefgh234${index}` }))
+      : [];
+    const html = renderToStaticMarkup(<WikiPathBoardView
+      state={{ status: 'ready', board: { ...(board.status === 'ready' ? board.board : {} as never), entries } }}
+      msLeft={1000} onBack={vi.fn()} onRetry={vi.fn()} onPlay={vi.fn()} onOpenProfile={vi.fn()} />);
+    expect(html.match(/<button type="button" class="wiki-path-board-player">/g)).toHaveLength(entries.length);
+    expect(html.match(/class="wiki-path-board-clicks"/g)).toHaveLength(entries.length);
   });
 });

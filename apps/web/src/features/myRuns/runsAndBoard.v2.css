@@ -443,3 +443,43 @@
   color: var(--text);
   box-shadow: 0 1px 3px rgba(23, 23, 22, 0.12);
 }
+
+/* Строка Вики-пути из двух кнопок: слева игрок (профиль), справа переходы (маршрут). */
+.solo-board-row.wiki-path-board-split {
+  gap: 0;
+  padding: 0;
+}
+
+.wiki-path-board-player,
+.wiki-path-board-clicks {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.wiki-path-board-player {
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 8px 0 20px;
+}
+
+button.wiki-path-board-player,
+.wiki-path-board-clicks {
+  cursor: pointer;
+}
+
+.wiki-path-board-clicks {
+  flex: none;
+  gap: 8px;
+  padding: 0 20px 0 8px;
+}
+
+.wiki-path-board-clicks[aria-expanded="true"] .wiki-path-board-chevron {
+  transform: rotate(180deg);
+}
