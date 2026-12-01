@@ -223,4 +223,6 @@ export interface PublicProfileResponse extends SoloProfileResponse {
   /** Лимитированные аватарки игрока с номерами экземпляров. */
   limited: { id: string; copyNo: number }[];
   avatarsOwned: number;
+  /** Игрок из клана, выигравшего прошлую неделю. */
+  champion?: true;
 }

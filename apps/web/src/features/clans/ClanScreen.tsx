@@ -184,11 +184,13 @@ export function MyClanView({ clan }: { clan: NonNullable<ClanMeResponse['clan']>
     <div className="clan-mine">
       <div className="clan-hero">
         <span className="clan-hero-emoji" aria-hidden="true">{clan.emoji}</span>
-        <p className="clan-hero-meta">{t.members(clan.members)}</p>
+        <p className="clan-hero-meta">{t.members(clan.members)}{clan.wins > 0 && ` · ${t.wins(clan.wins)}`}</p>
         <p className="clan-hero-sub">
           {clan.isFounder ? t.youFounder : clan.invitedByName ? t.invitedBy(displayPlayerName(clan.invitedByName)) : t.founderLine(displayPlayerName(clan.founderName))}
         </p>
+        {clan.champion && <p className="clan-champion">🏆 {t.champion}</p>}
       </div>
+      {clan.lastWeek && <p className="clan-last-week">{t.lastWeek(clan.lastWeek.rank, clan.lastWeek.reward)}</p>}
       <div className="home-stats-card clan-stats">
         <div className="mini-stat">
           <span className="mini-stat-value">{clan.week.rank ? `#${clan.week.rank}` : '–'}</span>
@@ -311,9 +313,14 @@ export function ClanWarView({ board, onOpen }: { board: ClanBoardResponse; onOpe
       onClick={() => onOpen(entry.slug)}
     >
       <span className="solo-board-place">{entry.rank}</span>
-      <span className="clan-war-emoji" aria-hidden="true">{entry.emoji}</span>
+      <span className="clan-war-emoji" aria-hidden="true">
+        {entry.emoji}
+        {/* Победы - значком на эмодзи, чтобы не тянуть строку: в узкой строке «твой» не помещался. */}
+        {entry.wins > 0 && <span className="clan-war-trophy">🏆{entry.wins > 1 ? entry.wins : ''}</span>}
+      </span>
       <span className="solo-board-name">
         {t.members(entry.members)}
+        {entry.wins > 0 && <span className="visually-hidden">, {t.wins(entry.wins)}</span>}
         {board.you?.slug === entry.slug && <span className="clan-tree-you"> · {t.yourClan}</span>}
       </span>
       <strong className="solo-board-score">{entry.score}</strong>
@@ -361,8 +368,9 @@ function ClanDetail({ slug, onBack }: { slug: string; onBack: () => void }) {
         <div className="clan-mine">
           <div className="clan-hero">
             <span className="clan-hero-emoji" aria-hidden="true">{detail.emoji}</span>
-            <p className="clan-hero-meta">{t.members(detail.members)}</p>
+            <p className="clan-hero-meta">{t.members(detail.members)}{detail.wins > 0 && ` · ${t.wins(detail.wins)}`}</p>
             <p className="clan-hero-sub">{t.founderLine(displayPlayerName(detail.founderName))}</p>
+            {detail.champion && <p className="clan-champion">🏆 {t.champion}</p>}
           </div>
           <div className="home-stats-card clan-stats">
             <div className="mini-stat">

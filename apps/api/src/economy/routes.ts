@@ -6,6 +6,7 @@ import { getSoloProfile } from '../profile/profileRepository';
 import { authenticate } from '../solo/soloShared';
 import { spin, wallet } from './coins';
 import { ensureProfile, PUBLIC_ID } from './profiles';
+import { championPlayers } from '../clans/clans';
 
 export function registerEconomyRoutes(app: Hono<{ Bindings: Env }>): void {
   app.get('/api/wallet', async (c) => {
@@ -66,7 +67,7 @@ export function registerEconomyRoutes(app: Hono<{ Bindings: Env }>): void {
     const row = await db.prepare('SELECT player_id, hidden, avatar_id FROM player_profiles WHERE public_id = ?1').bind(publicId)
       .first<{ player_id: string; hidden: number; avatar_id: string | null }>();
     if (!row || row.hidden) return c.json({ error: 'Player not found.' }, 404);
-    const [name, clan, avatars, profile] = await Promise.all([
+    const [name, clan, avatars, profile, champions] = await Promise.all([
       db.prepare(`SELECT display_name FROM (
           SELECT display_name, created_at FROM match_runs WHERE player_id = ?1
           UNION ALL SELECT display_name, created_at FROM wiki_path_runs WHERE player_id = ?1
@@ -76,6 +77,7 @@ export function registerEconomyRoutes(app: Hono<{ Bindings: Env }>): void {
       db.prepare('SELECT avatar_id, copy_no FROM player_avatars WHERE player_id = ?1 ORDER BY obtained_at').bind(row.player_id)
         .all<{ avatar_id: string; copy_no: number | null }>(),
       getSoloProfile(db, row.player_id),
+      championPlayers(db, [row.player_id]),
     ]);
     const owned = new Set(avatars.results.map((item) => item.avatar_id));
     return c.json({
@@ -85,6 +87,7 @@ export function registerEconomyRoutes(app: Hono<{ Bindings: Env }>): void {
       clanEmoji: clan?.emoji ?? null,
       limited: avatars.results.filter((item) => item.copy_no !== null).map((item) => ({ id: item.avatar_id, copyNo: item.copy_no! })),
       avatarsOwned: owned.size,
+      ...(champions.has(row.player_id) ? { champion: true as const } : {}),
     } satisfies PublicProfileResponse);
   });
 }

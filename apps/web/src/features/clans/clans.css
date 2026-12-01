@@ -309,6 +309,7 @@
 }
 
 .clan-war-emoji {
+  position: relative;
   flex: none;
   width: 34px;
   font-size: 28px;
@@ -431,4 +432,47 @@
 .clan-nudge-btn:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--violet-edge);
+}
+
+/* --- Итоги недели: чемпион и золотая рамка ------------------------------ */
+
+.clan-champion {
+  margin: 8px 0 0;
+  color: var(--rarity-legendary);
+  font-weight: 800;
+}
+
+.clan-last-week {
+  margin: 0 0 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.clan-war-trophy {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  padding: 1px 3px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--rarity-legendary);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+:root .solo-board-avatar.is-champion {
+  box-shadow: 0 0 0 2px var(--rarity-legendary), 0 0 10px rgba(255, 196, 61, 0.45);
+}
+
+:root .profile-avatar.is-champion {
+  border-color: var(--rarity-legendary);
+  box-shadow: 0 0 0 2px rgba(255, 196, 61, 0.35), 0 10px 26px rgba(6, 3, 26, 0.5);
+}
+
+.profile-champion {
+  color: var(--rarity-legendary);
+  font-weight: 800;
 }

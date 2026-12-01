@@ -143,7 +143,7 @@ export function SoloBoardView({ state, msLeft, category, onCategory, onBack, onR
                       onOpenProfile={onOpenProfile}
                     >
                       <span className="solo-board-place">{entry.rank}</span>
-                      <span className="solo-board-avatar" aria-hidden="true">{mine && !entry.clanEmoji && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} emoji={entry.clanEmoji} avatarId={entry.avatarId} />}</span>
+                      <span className={entry.champion ? 'solo-board-avatar is-champion' : 'solo-board-avatar'} aria-hidden="true">{mine && !entry.clanEmoji && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} emoji={entry.clanEmoji} avatarId={entry.avatarId} />}</span>
                       <span className="solo-board-name" title={boardName(entry)}>{mine ? t.you : boardName(entry)}</span>
                       <span className="solo-board-score">{roundsShort(entry.roundsPlayed)}</span>
                     </BoardRow>

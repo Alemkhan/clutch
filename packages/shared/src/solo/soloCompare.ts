@@ -83,6 +83,8 @@ export interface BoardPlayerFields {
   profileId?: string;
   avatarId?: string;
   hidden?: true;
+  /** Игрок из клана, выигравшего прошлую неделю: золотая рамка у аватарки. */
+  champion?: true;
 }
 
 export interface SoloLeaderboardEntry extends BoardPlayerFields {

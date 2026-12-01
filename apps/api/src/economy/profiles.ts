@@ -50,10 +50,17 @@ export function boardPlayerFields(profile: ProfileRow | undefined): BoardPlayerF
   return { profileId: profile.public_id, ...(profile.avatar_id ? { avatarId: profile.avatar_id } : {}) };
 }
 
-/** Строка таблицы с учётом анонимности: имя и клан скрывшегося не отдаются. */
-export function withBoardPlayer<T extends { displayName: string; clanEmoji?: string }>(entry: T, profile: ProfileRow | undefined): T & BoardPlayerFields {
+/**
+ * Строка таблицы с учётом анонимности: имя и клан скрывшегося не отдаются. `champion` - игрок из
+ * клана, выигравшего прошлую неделю (у скрывшегося не показывается).
+ */
+export function withBoardPlayer<T extends { displayName: string; clanEmoji?: string }>(
+  entry: T,
+  profile: ProfileRow | undefined,
+  champion = false,
+): T & BoardPlayerFields {
   const fields = boardPlayerFields(profile);
-  if (!fields.hidden) return { ...entry, ...fields };
+  if (!fields.hidden) return { ...entry, ...fields, ...(champion ? { champion: true as const } : {}) };
   const { clanEmoji: _clan, ...rest } = entry;
   return { ...(rest as T), displayName: '', ...fields };
 }

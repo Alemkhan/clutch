@@ -110,6 +110,24 @@ export function clanWeek(now: number): ClanWeek {
   return { weekKey, lastDayKey, startMs: dayStartMs(weekKey), endMs: dayStartMs(weekKey) + 7 * DAY_MS };
 }
 
+/** Неделя перед той, в которую попадает момент: её итоги уже подведены. */
+export function previousClanWeek(now: number): ClanWeek {
+  return clanWeek(clanWeek(now).startMs - 1);
+}
+
+/**
+ * Итоги недели подводятся с запасом после полуночи понедельника: забег, начатый в воскресенье
+ * в 23:59, успевает закончиться и попасть в зачёт.
+ */
+export const CLAN_WEEK_SETTLE_DELAY_MS = 30 * 60 * 1000;
+
+/** Клатчи за место клана по итогам недели: каждому, кто принёс клану хотя бы одно очко. */
+export const CLAN_WEEK_REWARD: readonly number[] = [100, 50, 25];
+
+export function clanWeekReward(rank: number): number {
+  return CLAN_WEEK_REWARD[rank - 1] ?? 0;
+}
+
 export interface ClanRunResult {
   progress: number;
   reachedTarget: boolean;
@@ -190,6 +208,12 @@ export interface ClanView {
   founderName: string;
   createdAt: number;
   week: { weekKey: string; score: number; rank: number | null };
+  /** Сколько недель клан выиграл. */
+  wins: number;
+  /** Клан выиграл прошлую неделю: его участники всю эту неделю в золотой рамке. */
+  champion: boolean;
+  /** Место прошлой недели и клатчи каждому, кто принёс очки; null - клан был без очков. */
+  lastWeek: { rank: number; reward: number } | null;
 }
 
 export interface ClanMeResponse {
@@ -236,6 +260,10 @@ export interface ClanBoardEntry {
   slug: string;
   members: number;
   score: number;
+  /** Сколько недель клан выиграл. */
+  wins: number;
+  /** Победитель прошлой недели. */
+  champion?: true;
 }
 
 export interface ClanBoardResponse {

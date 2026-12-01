@@ -5,15 +5,21 @@ import {
   CLAN_INVITE_PREFIX,
   clanKeyToSlug,
   CLAN_WIKI_FROM,
+  CLAN_WEEK_SETTLE_DELAY_MS,
   clanPlayerPoints,
   clanSlugToKey,
   clanWarScore,
   clanWeek,
+  clanWeekReward,
+  CLANS_FROM,
   clansActive,
   DAILY_RULES_VERSION,
   dailyKey,
+  dayStartMs,
   DAY_BOUNDARY_OFFSET_MINUTES,
   normalizeClanEmoji,
+  previousClanWeek,
+  type ClanWeek,
   type ClanBoardEntry,
   type ClanBoardResponse,
   type ClanCheckResponse,
@@ -145,7 +151,12 @@ function pointsByPlayer(runs: readonly RunRow[], wikiPaths: readonly WikiRow[] =
 interface BoardRow extends ClanBoardEntry { key: string; createdAt: number }
 
 /** Таблица войны за неделю: все кланы, места по очкам, при равенстве - больше участников, раньше основан. */
-async function weekBoard(db: D1Database, now: number): Promise<{ week: ReturnType<typeof clanWeek>; rows: BoardRow[] }> {
+async function weekBoard(db: D1Database, now: number): Promise<{
+  week: ClanWeek;
+  rows: BoardRow[];
+  /** Очки каждого игрока за неделю и его клан - для наград по итогам. */
+  players: { playerId: string; key: string; points: number }[];
+}> {
   const week = clanWeek(now);
   const [clans, counts, runs, wikiPaths] = await Promise.all([
     db.prepare('SELECT emoji_key, emoji, created_at FROM clans').all<Pick<ClanRow, 'emoji_key' | 'emoji' | 'created_at'>>(),
@@ -156,9 +167,11 @@ async function weekBoard(db: D1Database, now: number): Promise<{ week: ReturnTyp
   const membersOf = new Map(counts.results.map((row) => [row.emoji_key, row.count]));
   const clanOfPlayer = new Map([...runs, ...wikiPaths].map((row) => [row.player_id, row.emoji_key]));
   const memberPoints = new Map<string, number[]>();
+  const players: { playerId: string; key: string; points: number }[] = [];
   for (const [playerId, points] of pointsByPlayer(runs, wikiPaths)) {
     const key = clanOfPlayer.get(playerId)!;
     memberPoints.set(key, [...(memberPoints.get(key) ?? []), points]);
+    players.push({ playerId, key, points });
   }
   const rows: BoardRow[] = clans.results.map((clan) => ({
     key: clan.emoji_key,
@@ -168,10 +181,83 @@ async function weekBoard(db: D1Database, now: number): Promise<{ week: ReturnTyp
     slug: clanKeyToSlug(clan.emoji_key),
     members: membersOf.get(clan.emoji_key) ?? 0,
     score: clanWarScore(memberPoints.get(clan.emoji_key) ?? []),
+    wins: 0,
   }));
   rows.sort((a, b) => b.score - a.score || b.members - a.members || a.createdAt - b.createdAt);
   rows.forEach((row, index) => { row.rank = index + 1; });
-  return { week, rows };
+  return { week, rows, players };
+}
+
+// ---- Итоги недели ----
+
+/** До какой недели итоги уже подведены - чтобы не спрашивать базу на каждом запросе. */
+const settledThrough = new WeakMap<D1Database, string>();
+
+/**
+ * Закрыть неделю: места кланов с очками, клатчи каждому, кто принёс очки клану из призовой тройки,
+ * и отметка. Всё одной пачкой и с INSERT OR IGNORE: два одновременных подсчёта ничего не удвоят.
+ */
+async function settleWeek(db: D1Database, week: ClanWeek, now: number): Promise<void> {
+  const { rows, players } = await weekBoard(db, week.startMs);
+  const statements: D1PreparedStatement[] = [];
+  for (const row of rows.filter((entry) => entry.score > 0)) {
+    statements.push(db.prepare(`INSERT OR IGNORE INTO clan_week_results (week_key, emoji_key, emoji, rank, score)
+      VALUES (?1, ?2, ?3, ?4, ?5)`).bind(week.weekKey, row.key, row.emoji, row.rank, row.score));
+    const reward = clanWeekReward(row.rank);
+    if (reward === 0) continue;
+    for (const player of players) {
+      if (player.key !== row.key || player.points <= 0) continue;
+      statements.push(db.prepare('INSERT OR IGNORE INTO coin_ledger (player_id, ref, amount, created_at) VALUES (?1, ?2, ?3, ?4)')
+        .bind(player.playerId, `clan-week:${week.weekKey}`, reward, now));
+    }
+  }
+  statements.push(db.prepare('INSERT OR IGNORE INTO clan_weeks_settled (week_key, settled_at) VALUES (?1, ?2)').bind(week.weekKey, now));
+  await db.batch(statements);
+}
+
+/**
+ * Подвести итоги всех закончившихся недель, которые ещё не закрыты (обычно одну - прошлую).
+ * Зовётся из cron и лениво перед чтением итогов, так что награда не ждёт следующего запуска cron.
+ */
+export async function settleClanWeeks(db: D1Database, now = Date.now()): Promise<number> {
+  const last = previousClanWeek(now - CLAN_WEEK_SETTLE_DELAY_MS);
+  if (last.weekKey < CLANS_FROM || (settledThrough.get(db) ?? '') >= last.weekKey) return 0;
+  const row = await db.prepare('SELECT MAX(week_key) AS week FROM clan_weeks_settled').first<{ week: string | null }>();
+  let week = clanWeek(row?.week ? clanWeek(dayStartMs(row.week)).endMs : dayStartMs(CLANS_FROM));
+  let settled = 0;
+  while (week.weekKey <= last.weekKey) {
+    await settleWeek(db, week, now);
+    settled += 1;
+    week = clanWeek(week.endMs);
+  }
+  settledThrough.set(db, last.weekKey);
+  return settled;
+}
+
+/** Клан-победитель прошлой недели; null - итогов ещё нет или ни у кого не было очков. */
+export async function championClan(db: D1Database, now = Date.now()): Promise<{ key: string; emoji: string } | null> {
+  await settleClanWeeks(db, now);
+  return db.prepare('SELECT emoji_key AS key, emoji FROM clan_week_results WHERE week_key = ?1 AND rank = 1')
+    .bind(previousClanWeek(now - CLAN_WEEK_SETTLE_DELAY_MS).weekKey).first<{ key: string; emoji: string }>();
+}
+
+/** Кто из игроков - в клане-чемпионе: им золотая рамка в таблицах. */
+export async function championPlayers(db: D1Database, playerIds: readonly string[], now = Date.now()): Promise<Set<string>> {
+  const ids = [...new Set(playerIds.filter(Boolean))];
+  if (ids.length === 0) return new Set();
+  const champion = await championClan(db, now);
+  if (!champion) return new Set();
+  const { results } = await db.prepare(`SELECT player_id FROM clan_members
+    WHERE emoji_key = ?1 AND player_id IN (SELECT value FROM json_each(?2))`).bind(champion.key, JSON.stringify(ids))
+    .all<{ player_id: string }>();
+  return new Set(results.map((row) => row.player_id));
+}
+
+/** Победы кланов: сколько недель каждый выиграл. */
+async function clanWins(db: D1Database): Promise<Map<string, number>> {
+  const { results } = await db.prepare('SELECT emoji_key, COUNT(*) AS wins FROM clan_week_results WHERE rank = 1 GROUP BY emoji_key')
+    .all<{ emoji_key: string; wins: number }>();
+  return new Map(results.map((row) => [row.emoji_key, row.wins]));
 }
 
 /**
@@ -210,12 +296,17 @@ async function memberName(db: D1Database, playerId: string): Promise<string> {
 }
 
 async function clanView(db: D1Database, clan: ClanRow, now: number): Promise<ClanView> {
-  const [members, board, founderName] = await Promise.all([
+  await settleClanWeeks(db, now);
+  const lastWeekKey = previousClanWeek(now - CLAN_WEEK_SETTLE_DELAY_MS).weekKey;
+  const [members, board, founderName, results] = await Promise.all([
     memberCount(db, clan.emoji_key),
     weekBoard(db, now),
     memberName(db, clan.founder_player_id),
+    db.prepare('SELECT week_key, rank FROM clan_week_results WHERE emoji_key = ?1').bind(clan.emoji_key)
+      .all<{ week_key: string; rank: number }>(),
   ]);
   const row = board.rows.find((entry) => entry.key === clan.emoji_key);
+  const lastWeek = results.results.find((result) => result.week_key === lastWeekKey);
   return {
     emoji: clan.emoji,
     slug: clanKeyToSlug(clan.emoji_key),
@@ -223,6 +314,9 @@ async function clanView(db: D1Database, clan: ClanRow, now: number): Promise<Cla
     founderName,
     createdAt: clan.created_at,
     week: { weekKey: board.week.weekKey, score: row?.score ?? 0, rank: row && row.score > 0 ? row.rank : null },
+    wins: results.results.filter((result) => result.rank === 1).length,
+    champion: lastWeek?.rank === 1,
+    lastWeek: lastWeek ? { rank: lastWeek.rank, reward: clanWeekReward(lastWeek.rank) } : null,
   };
 }
 
@@ -438,8 +532,16 @@ export function registerClanRoutes(app: Hono<{ Bindings: Env }>): void {
   app.get('/api/clans/board', async (c) => {
     const identity = await authenticate(c);
     if (identity instanceof Response) return identity;
-    const [{ week, rows }, member] = await Promise.all([weekBoard(c.env.DB, Date.now()), findMember(c.env.DB, identity.playerId)]);
-    const strip = ({ key: _key, createdAt: _createdAt, ...entry }: BoardRow): ClanBoardEntry => entry;
+    const now = Date.now();
+    const [{ week, rows }, member, champion] = await Promise.all([
+      weekBoard(c.env.DB, now), findMember(c.env.DB, identity.playerId), championClan(c.env.DB, now),
+    ]);
+    const wins = await clanWins(c.env.DB);
+    const strip = ({ key, createdAt: _createdAt, ...entry }: BoardRow): ClanBoardEntry => ({
+      ...entry,
+      wins: wins.get(key) ?? 0,
+      ...(champion?.key === key ? { champion: true as const } : {}),
+    });
     const yours = member ? rows.find((row) => row.key === member.emoji_key) : undefined;
     const response: ClanBoardResponse = {
       weekKey: week.weekKey,

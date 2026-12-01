@@ -48,10 +48,16 @@ export const m = defineMessages({
     more: (count: number) => `и ещё ${count}`,
 
     warTitle: 'Война кланов',
-    warRules: 'Неделя длится с понедельника по воскресенье. Очки даёт один лучший забег дня за сутки: прогресс до 99, финиш даёт 100 и до +100 за скорость. С 30 ноября ещё и пройденный Вики-путь дня: 80 за 3 перехода и меньше, каждый следующий переход -10, но не меньше 30. Счёт клана: сумма десяти лучших участников, делённая на десять.',
+    warRules: 'Неделя длится с понедельника по воскресенье. Очки даёт один лучший забег дня за сутки: прогресс до 99, финиш даёт 100 и до +100 за скорость. С 30 ноября ещё и пройденный Вики-путь дня: 80 за 3 перехода и меньше, каждый следующий переход -10, но не меньше 30. Счёт клана: сумма десяти лучших участников, делённая на десять. Итоги в ночь на понедельник: каждый, кто принёс очки клану на 1 месте, получает 100 🪙, на 2-м 50 🪙, на 3-м 25 🪙. Участники клана-победителя всю следующую неделю ходят с золотой рамкой.',
     warUntil: (date: string) => `Итоги в воскресенье, ${date}`,
     warEmpty: 'Кланов пока нет. Займи эмодзи первым!',
     yourClan: 'твой',
+    champion: 'Чемпион прошлой недели',
+    championFrame: 'Чемпион недели',
+    wins: (count: number) => `🏆 ×${count}`,
+    lastWeek: (rank: number, reward: number) => reward > 0
+      ? `Прошлая неделя: ${rank} место. Каждый, кто принёс очки, получил ${reward} 🪙`
+      : `Прошлая неделя: ${rank} место`,
 
     joining: 'Заражаемся…',
     joined: (emoji: string) => `Теперь ты ${emoji}`,
@@ -121,10 +127,16 @@ export const m = defineMessages({
     more: (count: number) => `and ${count} more`,
 
     warTitle: 'Clan war',
-    warRules: 'A week runs Monday to Sunday. Your best daily run each day scores: progress up to 99, a finish gives 100 plus up to 100 for speed. From November 30 a finished Wiki Path adds 80 for 3 clicks or fewer, 10 less for each extra click, never below 30. A clan scores the sum of its ten best members divided by ten.',
+    warRules: 'A week runs Monday to Sunday. Your best daily run each day scores: progress up to 99, a finish gives 100 plus up to 100 for speed. From November 30 a finished Wiki Path adds 80 for 3 clicks or fewer, 10 less for each extra click, never below 30. A clan scores the sum of its ten best members divided by ten. Results come on Sunday night: everyone who scored for the 1st clan gets 100 🪙, 2nd 50 🪙, 3rd 25 🪙. Members of the winning clan wear a gold frame all next week.',
     warUntil: (date: string) => `Results on Sunday, ${date}`,
     warEmpty: 'No clans yet. Be the first to claim an emoji!',
     yourClan: 'yours',
+    champion: 'Last week\'s champion',
+    championFrame: 'Champion of the week',
+    wins: (count: number) => `🏆 ×${count}`,
+    lastWeek: (rank: number, reward: number) => reward > 0
+      ? `Last week: place ${rank}. Everyone who scored got ${reward} 🪙`
+      : `Last week: place ${rank}`,
 
     joining: 'Getting infected…',
     joined: (emoji: string) => `You are ${emoji} now`,
@@ -194,10 +206,16 @@ export const m = defineMessages({
     more: (count: number) => `және тағы ${count}`,
 
     warTitle: 'Кландар соғысы',
-    warRules: 'Апта дүйсенбіден жексенбіге дейін созылады. Ұпайды тәуліктегі ең үздік бір күн ойыны береді: прогресс 99-ға дейін, мәреге жету 100 және жылдамдық үшін +100-ге дейін береді. 30 қарашадан бастап күннің аяқталған Уики-жолы да қосылады: 3 өту және одан аз болса 80, әр келесі өту -10, бірақ 30-дан кем емес. Клан ұпайы: ең үздік он мүшенің қосындысы, онға бөлінген.',
+    warRules: 'Апта дүйсенбіден жексенбіге дейін созылады. Ұпайды тәуліктегі ең үздік бір күн ойыны береді: прогресс 99-ға дейін, мәреге жету 100 және жылдамдық үшін +100-ге дейін береді. 30 қарашадан бастап күннің аяқталған Уики-жолы да қосылады: 3 өту және одан аз болса 80, әр келесі өту -10, бірақ 30-дан кем емес. Клан ұпайы: ең үздік он мүшенің қосындысы, онға бөлінген. Қорытынды дүйсенбіге қараған түні: 1-орындағы кланға ұпай әкелген әркім 100 🪙, 2-орын 50 🪙, 3-орын 25 🪙 алады. Жеңімпаз клан мүшелері келесі аптада алтын жиекпен жүреді.',
     warUntil: (date: string) => `Қорытынды жексенбіде, ${date}`,
     warEmpty: 'Әзірге кландар жоқ. Эмодзиді бірінші болып ал!',
     yourClan: 'сенікі',
+    champion: 'Өткен аптаның чемпионы',
+    championFrame: 'Апта чемпионы',
+    wins: (count: number) => `🏆 ×${count}`,
+    lastWeek: (rank: number, reward: number) => reward > 0
+      ? `Өткен апта: ${rank}-орын. Ұпай әкелген әркім ${reward} 🪙 алды`
+      : `Өткен апта: ${rank}-орын`,
 
     joining: 'Қосылып жатырмыз…',
     joined: (emoji: string) => `Енді сен ${emoji}`,

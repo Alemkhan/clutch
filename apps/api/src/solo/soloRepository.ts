@@ -18,6 +18,7 @@ import {
 import { currentMiniGameConfigJson } from './repository';
 import { findTiebreakAnswer } from '../tiebreaker/tiebreakerRepository';
 import { ensureProfiles, withBoardPlayer } from '../economy/profiles';
+import { championPlayers } from '../clans/clans';
 
 /** Забег стартует с записью соперника как темпом (или без неё); сама запись забег не завершает. */
 export async function createSoloRun(db: D1Database, input: {
@@ -287,10 +288,13 @@ export async function soloLeaderboard(
   const total = result.results[0]?.total ?? 0;
   const visible = publicBoardPlaces(total);
   const shown = result.results.filter((row) => row.rank <= visible);
-  const profiles = await ensureProfiles(db, shown.map((row) => row.playerId));
+  const [profiles, champions] = await Promise.all([
+    ensureProfiles(db, shown.map((row) => row.playerId)),
+    championPlayers(db, shown.map((row) => row.playerId)),
+  ]);
   // Эмодзи клана - аватар игрока в таблице; без клана поле не отдаётся. Id игрока наружу не уходит.
   const entries = shown.map(({ clanEmoji, total: _total, playerId, ...entry }) =>
-    withBoardPlayer(clanEmoji ? { ...entry, clanEmoji } : entry, profiles.get(playerId)));
+    withBoardPlayer(clanEmoji ? { ...entry, clanEmoji } : entry, profiles.get(playerId), champions.has(playerId)));
   return { entries, total };
 }
 

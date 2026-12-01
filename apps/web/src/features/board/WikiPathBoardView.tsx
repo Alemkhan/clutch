@@ -107,7 +107,7 @@ export function WikiPathBoardView({ state, msLeft, onBack, onRetry, onPlay, kind
               const open = selectedRunId === entry.runId;
               const player = <>
                 <span className="solo-board-place">{entry.rank}</span>
-                <span className="solo-board-avatar" aria-hidden="true">{entry.mine && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} />}</span>
+                <span className={entry.champion ? 'solo-board-avatar is-champion' : 'solo-board-avatar'} aria-hidden="true">{entry.mine && !entry.avatarId ? t.youAvatar : <PlayerAvatar seed={entry.hidden ? `hidden-${entry.rank}` : entry.displayName} avatarId={entry.avatarId} />}</span>
                 <span className="solo-board-name" title={boardName(entry)}>{entry.mine ? t.you : boardName(entry)}</span>
               </>;
               return (

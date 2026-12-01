@@ -12,6 +12,7 @@ import {
 } from '@clutch/shared';
 import app from '../apps/api/src/index';
 import { deletePlayerAccount } from '../apps/api/src/account/deleteAccount';
+import { championPlayers, settleClanWeeks } from '../apps/api/src/clans/clans';
 import { createTestD1, type TestD1 } from './helpers/testD1';
 
 const secret = 'test-session-signing-secret-at-least-32-characters';
@@ -204,6 +205,49 @@ describe('emoji clans', () => {
     expect(me.clan).toMatchObject({ youWeekPoints: 180, week: { score: 21 } });
     const board = await call(db, 'GET', '/api/clans/board', owlNow.authorization).then((r) => r.json()) as ClanBoardResponse;
     expect(board.entries.map((entry) => [entry.emoji, entry.score])).toEqual([['🦉', 21]]);
+  });
+
+  it('settles a finished week once: coins to the top three clans\' scorers, a champion for the next week', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.parse('2026-11-24T05:00:00Z')); // вторник недели 23-29 ноября
+    const db = database();
+    const clans = [['lion', '🦁', 90], ['wolf', '🐺', 60], ['fox', '🦊', 40], ['turtle', '🐢', 20]] as const;
+    const players = new Map<string, ReturnType<typeof guest>>();
+    for (const [name, emoji, progress] of clans) {
+      const player = guest(name);
+      players.set(name, player);
+      dailyRun(db, player.playerId, { progress });
+      await found(db, player, emoji);
+    }
+    // Вступил, но не играл: награды нет, а рамка чемпиона есть - она у всего клана.
+    const idle = guest('lion-idle');
+    const lionCode = inviteCode(await call(db, 'GET', '/api/clans/me', players.get('lion')!.authorization).then((r) => r.json()) as ClanMeResponse);
+    await call(db, 'POST', '/api/clans/join', idle.authorization, { code: lionCode });
+
+    // Полночь понедельника по Алматы - 19:00 UTC воскресенья; итоги - через полчаса.
+    expect(await settleClanWeeks(db.binding, Date.parse('2026-11-29T19:10:00Z'))).toBe(0);
+    expect(await settleClanWeeks(db.binding, Date.parse('2026-11-29T19:40:00Z'))).toBe(1);
+    expect(await settleClanWeeks(db.binding, Date.parse('2026-11-29T20:00:00Z'))).toBe(0);
+
+    const coins = db.sqlite.prepare("SELECT player_id, amount FROM coin_ledger WHERE ref = 'clan-week:2026-11-23'").all() as { player_id: string; amount: number }[];
+    expect(new Map(coins.map((row) => [row.player_id, row.amount]))).toEqual(new Map([
+      [players.get('lion')!.playerId, 100],
+      [players.get('wolf')!.playerId, 50],
+      [players.get('fox')!.playerId, 25],
+    ]));
+
+    vi.setSystemTime(Date.parse('2026-12-01T05:00:00Z'));
+    // Токены гостей живут час: после сдвига времени - свежие.
+    const idleNow = guest('lion-idle');
+    const board = await call(db, 'GET', '/api/clans/board', idleNow.authorization).then((r) => r.json()) as ClanBoardResponse;
+    expect(board.entries.filter((entry) => entry.champion).map((entry) => [entry.emoji, entry.wins])).toEqual([['🦁', 1]]);
+    expect(board.entries.find((entry) => entry.emoji === '🐺')).toMatchObject({ wins: 0 });
+    const lion = await call(db, 'GET', '/api/clans/me', idleNow.authorization).then((r) => r.json()) as ClanMeResponse;
+    expect(lion.clan).toMatchObject({ wins: 1, champion: true, lastWeek: { rank: 1, reward: 100 } });
+    const turtle = await call(db, 'GET', '/api/clans/me', guest('turtle').authorization).then((r) => r.json()) as ClanMeResponse;
+    expect(turtle.clan).toMatchObject({ wins: 0, champion: false, lastWeek: { rank: 4, reward: 0 } });
+    const champions = await championPlayers(db.binding, [idle.playerId, players.get('lion')!.playerId, players.get('wolf')!.playerId]);
+    expect(champions).toEqual(new Set([idle.playerId, players.get('lion')!.playerId]));
   });
 
   it('hands the clan to the most active member when the founder is gone for a month', async () => {

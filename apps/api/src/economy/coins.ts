@@ -24,6 +24,7 @@ import {
 } from '@clutch/shared';
 import { dailyRunDays, getSoloProfile } from '../profile/profileRepository';
 import { ensureProfile } from './profiles';
+import { settleClanWeeks } from '../clans/clans';
 
 /** Всё, за что положены клатчи, - из уже записанной игры. */
 async function coinActivity(db: D1Database, playerId: string): Promise<CoinActivity> {
@@ -59,6 +60,8 @@ const insertEntry = (db: D1Database, playerId: string, ref: string, amount: numb
  * уровень и достижения игрока - награда идёт лишь за полученные после запуска.
  */
 export async function syncCoins(db: D1Database, playerId: string, now = Date.now()): Promise<void> {
+  // Награда клану за прошлую неделю пишется при подведении итогов: подводим до чтения баланса.
+  await settleClanWeeks(db, now);
   const [activity, existing] = await Promise.all([
     coinActivity(db, playerId),
     db.prepare('SELECT ref FROM coin_ledger WHERE player_id = ?1').bind(playerId).all<{ ref: string }>(),

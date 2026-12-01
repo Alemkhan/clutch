@@ -5,7 +5,7 @@ import type { Env } from './env';
 import { releaseExpiredRematchInvites } from './notifications/expiry';
 import { registerAccountRoutes } from './account/deleteAccount';
 import { registerSettingsRoutes } from './settings/settings';
-import { registerClanRoutes } from './clans/clans';
+import { registerClanRoutes, settleClanWeeks } from './clans/clans';
 import { registerClanShareRoutes } from './clans/clanShare';
 import { registerAuthRoutes } from './auth/auth';
 import { registerLastStandRoutes } from './lastStand/lastStand';
@@ -58,11 +58,12 @@ export { validateTelegramInitData } from './auth/telegram';
 export default Object.assign(app, {
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = controller.scheduledTime || Date.now();
-    const [expiry, digest, announcements] = await Promise.all([
+    const [expiry, digest, announcements, clanWeeks] = await Promise.all([
       releaseExpiredRematchInvites(env.DB, now),
+      settleClanWeeks(env.DB, now),
       sendDailyChallengeDigests(env, now),
       sendScheduledAnnouncements(env, now),
     ]);
-    console.log('scheduled maintenance', JSON.stringify({ expiry, digest, announcements }));
+    console.log('scheduled maintenance', JSON.stringify({ expiry, digest, announcements, clanWeeks }));
   },
 });

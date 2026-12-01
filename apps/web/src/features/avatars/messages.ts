@@ -16,7 +16,7 @@ export const m = defineMessages({
     odds: (common: number, rare: number, epic: number, legendary: number) =>
       `Шансы: обычная ${common}% · редкая ${rare}% · эпическая ${epic}% · легендарная ${legendary}%`,
     pity: (epic: number, legendary: number) => `Эпическая или лучше выпадет не позже чем через ${epic}, легендарная не позже чем через ${legendary} ${plural('ru', legendary, ['крутку', 'крутки', 'круток'])}`,
-    howToEarn: 'Клатчи: забег дня 5 и ещё 10 за финиш, Вики-путь 15, «На глазок» 5, дуэль 5 (до трёх в день), каждый 7-й день серии 25, новый уровень и достижение по 20.',
+    howToEarn: 'Клатчи: забег дня 5 и ещё 10 за финиш, Вики-путь 15, «На глазок» 5, дуэль 5 (до трёх в день), каждый 7-й день серии 25, новый уровень и достижение по 20, клан в тройке недели до 100.',
     rarity: (rarity: AvatarRarity) => ({ common: 'Обычная', rare: 'Редкая', epic: 'Эпическая', legendary: 'Легендарная' })[rarity],
     copy: (no: number, total: number) => `№${no} из ${total}`,
     copiesLeft: (left: number, total: number) => left > 0 ? `Осталось ${left}/${total}` : 'Тираж разобран',
@@ -55,7 +55,7 @@ export const m = defineMessages({
     odds: (common: number, rare: number, epic: number, legendary: number) =>
       `Odds: common ${common}% · rare ${rare}% · epic ${epic}% · legendary ${legendary}%`,
     pity: (epic: number, legendary: number) => `Epic or better within ${epic}, legendary within ${legendary} ${plural('en', legendary, ['spin', 'spins'])}`,
-    howToEarn: 'Coins: daily run 5 plus 10 for a finish, Wiki Path 15, Guesstimate 5, a duel 5 (up to three a day), every 7th streak day 25, each new level and achievement 20.',
+    howToEarn: 'Coins: daily run 5 plus 10 for a finish, Wiki Path 15, Guesstimate 5, a duel 5 (up to three a day), every 7th streak day 25, each new level and achievement 20, a top-3 clan week up to 100.',
     rarity: (rarity: AvatarRarity) => ({ common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' })[rarity],
     copy: (no: number, total: number) => `#${no} of ${total}`,
     copiesLeft: (left: number, total: number) => left > 0 ? `${left}/${total} left` : 'Sold out',
@@ -94,7 +94,7 @@ export const m = defineMessages({
     odds: (common: number, rare: number, epic: number, legendary: number) =>
       `Мүмкіндік: қарапайым ${common}% · сирек ${rare}% · эпикалық ${epic}% · аңыз ${legendary}%`,
     pity: (epic: number, legendary: number) => `Эпикалық не одан жақсысы ${epic} айналымнан кешікпей, аңыз ${legendary} айналымнан кешікпей`,
-    howToEarn: 'Клатч: күн жарысы 5 және мәре үшін тағы 10, Уики-жол 15, «Көзмөлшер» 5, жекпе-жек 5 (күніне үшеуге дейін), серияның әр 7-күні 25, жаңа деңгей мен жетістік 20-дан.',
+    howToEarn: 'Клатч: күн жарысы 5 және мәре үшін тағы 10, Уики-жол 15, «Көзмөлшер» 5, жекпе-жек 5 (күніне үшеуге дейін), серияның әр 7-күні 25, жаңа деңгей мен жетістік 20-дан, аптаның үздік үш кланы 100-ге дейін.',
     rarity: (rarity: AvatarRarity) => ({ common: 'Қарапайым', rare: 'Сирек', epic: 'Эпикалық', legendary: 'Аңыз' })[rarity],
     copy: (no: number, total: number) => `${total}-дан №${no}`,
     copiesLeft: (left: number, total: number) => left > 0 ? `${left}/${total} қалды` : 'Таралымы таусылды',

@@ -17,6 +17,7 @@ import { resolveRequestIdentity, type RequestIdentity } from '../auth/identity';
 import type { Env } from '../env';
 import { readJsonBody } from '../http/jsonBody';
 import { ensureProfiles, withBoardPlayer } from '../economy/profiles';
+import { championPlayers } from '../clans/clans';
 import { requestLocale } from '../http/locale';
 import { checkRateLimit, RATE_LIMIT_PERIOD_SECONDS } from '../http/rateLimit';
 import { fetchWikiPage, fetchWikiRevision, WikiPageError, type WikiPageSnapshot } from './wikiPages';
@@ -309,10 +310,13 @@ export function registerWikiPathRoutes(app: Hono<{ Bindings: Env }>): void {
     // Все видят только лучшую половину (от 3 до 10 мест); своё место игрок видит всегда.
     const visible = publicBoardPlaces(ranked.length);
     const shown = ranked.filter((entry) => entry.rank <= visible);
-    const profiles = await ensureProfiles(c.env.DB, shown.map((entry) => entry.playerId));
+    const [profiles, champions] = await Promise.all([
+      ensureProfiles(c.env.DB, shown.map((entry) => entry.playerId)),
+      championPlayers(c.env.DB, shown.map((entry) => entry.playerId)),
+    ]);
     // Внутренний id игрока наружу не уходит: вместо него публичный id профиля.
     const entries: WikiPathBoardEntry[] = shown.map(({ playerId, ...entry }) => ({
-      ...withBoardPlayer(entry, profiles.get(playerId)),
+      ...withBoardPlayer(entry, profiles.get(playerId), champions.has(playerId)),
       ...(playerId === identity.playerId ? { mine: true as const } : {}),
     }));
     const own = identity.kind === 'telegram' ? ranked.find((entry) => entry.playerId === identity.playerId) : undefined;

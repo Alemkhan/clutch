@@ -301,4 +301,15 @@ describe('the shared Wiki Path board tab', () => {
     expect(html.match(/<button type="button" class="wiki-path-board-player">/g)).toHaveLength(entries.length);
     expect(html.match(/class="wiki-path-board-clicks"/g)).toHaveLength(entries.length);
   });
+
+  it('frames the avatars of last week\'s champion clan in gold', () => {
+    const board = wikiBoard({ ownRank: 2 });
+    const entries = board.status === 'ready'
+      ? board.board.entries.map((entry, index) => (index === 0 ? { ...entry, champion: true as const } : entry))
+      : [];
+    const html = renderToStaticMarkup(<WikiPathBoardView
+      state={{ status: 'ready', board: { ...(board.status === 'ready' ? board.board : {} as never), entries } }}
+      msLeft={1000} onBack={vi.fn()} onRetry={vi.fn()} onPlay={vi.fn()} />);
+    expect(html.match(/solo-board-avatar is-champion/g)).toHaveLength(1);
+  });
 });

@@ -7,6 +7,7 @@ import { PlayerAvatar } from '../../ui/PlayerAvatar';
 import { ScreenHeader } from '../../ui/ScreenHeader';
 import { avatarName } from '../avatars/Collection';
 import { m as avatarMessages } from '../avatars/messages';
+import { m as clanMessages } from '../clans/messages';
 import { soloRoundsText } from '../myRuns/myRunsView';
 import { AchievementGrid, daysText, LevelBar } from '../progress/Progress';
 import { m } from './messages';
@@ -17,6 +18,7 @@ type PlayerProfileState = { status: 'loading' } | { status: 'error' } | { status
 export function PlayerProfileView({ state, onBack }: { state: PlayerProfileState; onBack: () => void }) {
   const t = useMessages(m);
   const a = useMessages(avatarMessages);
+  const c = useMessages(clanMessages);
   return (
     <section className="profile-screen root-tab">
       <ScreenHeader onBack={onBack} />
@@ -26,11 +28,12 @@ export function PlayerProfileView({ state, onBack }: { state: PlayerProfileState
         const profile = state.profile;
         return <>
           <div className="profile-head">
-            <span className="profile-avatar" aria-hidden="true">
+            <span className={profile.champion ? 'profile-avatar is-champion' : 'profile-avatar'} aria-hidden="true">
               <PlayerAvatar seed={profile.displayName} emoji={profile.clanEmoji} avatarId={profile.avatarId} />
             </span>
             <h1 className="profile-name">{displayPlayerName(profile.displayName)}</h1>
             <p className="profile-tag">{profile.clanEmoji ? `${profile.clanEmoji} · ` : ''}{a.avatarsOwned(profile.avatarsOwned)}</p>
+            {profile.champion && <p className="profile-tag profile-champion">🏆 {c.championFrame}</p>}
           </div>
           {profile.limited.length > 0 && (
             <section>

@@ -16,6 +16,9 @@ const myClan: NonNullable<ClanMeResponse['clan']> = {
   founderName: 'Аня',
   createdAt: 1,
   week: { weekKey: '2026-11-16', score: 42, rank: 2 },
+  wins: 0,
+  champion: false,
+  lastWeek: null,
   isFounder: false,
   youWeekPoints: 150,
   infectedByYou: 1,
@@ -98,11 +101,28 @@ describe('clan war', () => {
     weekKey: '2026-11-16',
     lastDayKey: '2026-11-22',
     entries: [
-      { rank: 1, emoji: '🐜', slug: '1f41c', members: 1, score: 40 },
-      { rank: 2, emoji: '🦆', slug: '1f986', members: 3, score: 20 },
+      { rank: 1, emoji: '🐜', slug: '1f41c', members: 1, score: 40, wins: 2, champion: true },
+      { rank: 2, emoji: '🦆', slug: '1f986', members: 3, score: 20, wins: 0 },
     ],
-    you: { rank: 2, emoji: '🦆', slug: '1f986', members: 3, score: 20 },
+    you: { rank: 2, emoji: '🦆', slug: '1f986', members: 3, score: 20, wins: 0 },
   };
+
+  it('shows how many weeks a clan has won', () => {
+    const html = renderToStaticMarkup(<ClanWarView board={board} onOpen={vi.fn()} />);
+    expect(html).toContain('class="clan-war-trophy">🏆2<');
+    expect(html).toContain(', 🏆 ×2');
+    expect(html).toContain('на 1 месте, получает 100 🪙');
+  });
+
+  it('shows the champion and last week\'s reward on my clan', () => {
+    const html = renderToStaticMarkup(<MyClanView clan={{ ...myClan, wins: 1, champion: true, lastWeek: { rank: 1, reward: 100 } }} />);
+    expect(html).toContain('🏆 Чемпион прошлой недели');
+    expect(html).toContain('3 участника · 🏆 ×1');
+    expect(html).toContain('Прошлая неделя: 1 место. Каждый, кто принёс очки, получил 100 🪙');
+    const plain = renderToStaticMarkup(<MyClanView clan={{ ...myClan, lastWeek: { rank: 5, reward: 0 } }} />);
+    expect(plain).not.toContain('🏆');
+    expect(plain).toContain('Прошлая неделя: 5 место<');
+  });
 
   it('lists clans by score and marks mine', () => {
     const html = renderToStaticMarkup(<ClanWarView board={board} onOpen={vi.fn()} />);
