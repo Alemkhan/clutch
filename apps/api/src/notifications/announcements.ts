@@ -7,6 +7,12 @@ import { sendTelegramMessage } from './telegram';
 const ACTIVE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DELIVERY_BATCH_SIZE = 100;
 const DELIVERY_INTERVAL_MS = 100;
+/**
+ * Marks a campaign whose audience is exhausted. The recipient query scans all activity tables,
+ * so running it for finished campaigns every cron pass burned the D1 daily read limit.
+ * Not a Telegram id, so it never matches the recipient filter.
+ */
+const FINISHED_MARKER = '~finished';
 
 interface Campaign { id: string; message: string; scheduled_at: number }
 interface Recipient { player_id: string }
@@ -24,8 +30,10 @@ export async function sendScheduledAnnouncements(env: Env, now = Date.now()): Pr
   const summary: AnnouncementSummary = { campaigns: 0, candidates: 0, sent: 0, blocked: 0, failed: 0 };
   const url = miniAppLink(env.TELEGRAM_MINI_APP_LINK, 'home');
   if (!env.TELEGRAM_BOT_TOKEN || !url) return summary;
-  const campaigns = await env.DB.prepare(`SELECT id, message, scheduled_at FROM announcement_campaigns
-    WHERE scheduled_at <= ?1 ORDER BY scheduled_at, id LIMIT 5`).bind(now).all<Campaign>();
+  const campaigns = await env.DB.prepare(`SELECT c.id, c.message, c.scheduled_at FROM announcement_campaigns c
+    WHERE c.scheduled_at <= ?1 AND NOT EXISTS (SELECT 1 FROM announcement_deliveries d
+      WHERE d.campaign_id = c.id AND d.player_id = ?2)
+    ORDER BY c.scheduled_at, c.id LIMIT 5`).bind(now, FINISHED_MARKER).all<Campaign>();
   summary.campaigns = campaigns.results.length;
   for (const campaign of campaigns.results) {
     // Freeze eligibility at the scheduled time, including the window's upper bound.
@@ -59,6 +67,12 @@ export async function sendScheduledAnnouncements(env: Env, now = Date.now()): Pr
         .bind(campaign.id, recipient.player_id, result.status, now).run();
       summary[result.status] += 1;
       await new Promise<void>((resolve) => setTimeout(resolve, DELIVERY_INTERVAL_MS));
+    }
+    // A short batch means everyone eligible is claimed: eligibility is frozen at scheduled_at.
+    if (recipients.results.length < DELIVERY_BATCH_SIZE) {
+      await env.DB.prepare(`INSERT OR IGNORE INTO announcement_deliveries
+        (campaign_id, player_id, status, created_at, updated_at) VALUES (?1, ?2, 'sent', ?3, ?3)`)
+        .bind(campaign.id, FINISHED_MARKER, now).run();
     }
   }
   return summary;

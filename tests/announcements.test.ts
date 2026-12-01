@@ -30,7 +30,7 @@ describe('scheduled announcements', () => {
     await vi.runAllTimersAsync();
     expect(await delivery).toMatchObject({ candidates: 73, sent: 73 });
     expect(fetch).toHaveBeenCalledTimes(73);
-    expect(db.sqlite.prepare('SELECT COUNT(*) AS count FROM announcement_deliveries').get()).toEqual({ count: 73 });
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS count FROM announcement_deliveries WHERE player_id LIKE ?').get('telegram:%')).toEqual({ count: 73 });
   });
 
   it('sends the approved message when due, independently of daily preferences, once per player', async () => {
@@ -43,8 +43,22 @@ describe('scheduled announcements', () => {
     expect(body.chat_id).toBe('42');
     expect(body.text).toBe('🏁 В Clutch появилась новая функция "Вызов друзьям"\nЗакончил забег? Нажми "Вызвать друзей", кинь ссылку в чат и соревнуйся с друзьями на одинаковом наборе вопросов.\nКто дойдёт до 100% с лучшим результатом?\nСегодняшние задания уже ждут внутри 👀');
     expect(body.reply_markup.inline_keyboard).toEqual([[{ text: 'Открыть Clutch', url: 'https://t.me/testbot?startapp=home' }]]);
-    expect(await sendScheduledAnnouncements(env, DUE + 15 * 60 * 1000)).toMatchObject({ sent: 0 });
+    expect(await sendScheduledAnnouncements(env, DUE + 15 * 60 * 1000)).toMatchObject({ campaigns: 0, sent: 0 });
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops scanning a campaign once its audience is exhausted, but not after a full batch', async () => {
+    const { db, env } = setup();
+    for (let id = 1; id <= 150; id += 1) active(db, `telegram:${id}`);
+    vi.useFakeTimers();
+    const first = sendScheduledAnnouncements(env, DUE);
+    await vi.runAllTimersAsync();
+    expect(await first).toMatchObject({ campaigns: 1, sent: 100 });
+    const second = sendScheduledAnnouncements(env, DUE + 1000);
+    await vi.runAllTimersAsync();
+    expect(await second).toMatchObject({ campaigns: 1, sent: 50 });
+    expect(await sendScheduledAnnouncements(env, DUE + 2000)).toMatchObject({ campaigns: 0, candidates: 0 });
+    expect(fetch).toHaveBeenCalledTimes(150);
   });
 
   it('excludes old activity, guests, future activity and known blocked recipients', async () => {
