@@ -43,6 +43,16 @@ describe('streak', () => {
   it('crosses a month boundary', () => {
     expect(streakFromDays(['2026-10-31', '2026-11-01'], '2026-11-01').current).toBe(2);
   });
+
+  it('does not break on the outage days of Dec 1-2, but does not count them either', () => {
+    const before = ['2026-11-28', '2026-11-29', '2026-11-30'];
+    expect(streakFromDays([...before, '2026-12-01', '2026-12-03'], '2026-12-03')).toEqual({ current: 5, best: 5, playedToday: true });
+    expect(streakFromDays([...before, '2026-12-03'], '2026-12-03')).toEqual({ current: 4, best: 4, playedToday: true });
+    expect(streakFromDays([...before, '2026-12-02'], '2026-12-03')).toEqual({ current: 4, best: 4, playedToday: false });
+    expect(streakFromDays(before, '2026-12-03')).toEqual({ current: 3, best: 3, playedToday: false });
+    expect(streakFromDays(before, '2026-12-04')).toEqual({ current: 0, best: 3, playedToday: false });
+    expect(streakFromDays(['2026-11-29', '2026-12-04'], '2026-12-04')).toEqual({ current: 1, best: 1, playedToday: true });
+  });
 });
 
 describe('levels', () => {

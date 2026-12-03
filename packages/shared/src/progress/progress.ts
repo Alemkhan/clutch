@@ -26,19 +26,32 @@ function previousDay(dateKey: string): string {
 export function streakFromDays(dayKeys: readonly string[], todayKey: string): PlayerStreak {
   const days = new Set(dayKeys.filter((key) => key <= todayKey));
   const playedToday = days.has(todayKey);
+  // Пропущенный день на паузе не рвёт серию, но и не засчитывается в неё.
+  const skip = (day: string, step: (day: string) => string) => {
+    while (!days.has(day) && STREAK_PAUSED_DAYS.has(day)) day = step(day);
+    return day;
+  };
+  const back = (day: string) => skip(previousDay(day), previousDay);
+  const forward = (day: string) => skip(nextDay(day), nextDay);
 
   let current = 0;
-  for (let day = playedToday ? todayKey : previousDay(todayKey); days.has(day); day = previousDay(day)) current += 1;
+  for (let day = playedToday ? todayKey : back(todayKey); days.has(day); day = back(day)) current += 1;
 
   let best = 0;
   for (const day of days) {
-    if (days.has(previousDay(day))) continue; // не начало серии
+    if (days.has(back(day))) continue; // не начало серии
     let length = 0;
-    for (let next = day; days.has(next); next = nextDay(next)) length += 1;
+    for (let next = day; days.has(next); next = forward(next)) length += 1;
     best = Math.max(best, length);
   }
   return { current, best: Math.max(best, current), playedToday };
 }
+
+/**
+ * Игровые сутки, когда игра лежала не по вине игроков: пропуск такого дня серию не обнуляет.
+ * 1-2 декабря 2026 закончился дневной лимит чтений D1, и забег дня не открывался.
+ */
+const STREAK_PAUSED_DAYS: ReadonlySet<string> = new Set(['2026-12-01', '2026-12-02']);
 
 function nextDay(dateKey: string): string {
   const date = new Date(`${dateKey}T00:00:00Z`);
