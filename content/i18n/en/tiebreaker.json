@@ -1141,5 +1141,292 @@
       ],
       "summary": "149,597,870.7 ÷ 299,792.458 ≈ 499 s ≈ 8.3 minutes. If the Sun went out, we'd only find out 8 minutes later."
     }
+  },
+  "tb-v6-plane-sun": {
+    "prompt": "If you could fly to the Sun on an ordinary airliner at 900 km/h, with no landings or refuelling, how many years would the flight take? Use the average distance.",
+    "cardPrompt": "How many years would a plane take to reach the Sun?",
+    "unit": "years",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Mean distance to the Sun",
+          "value": 149597870.7,
+          "unit": "km",
+          "sourceUrl": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+          "sourceTitle": "IAU - Resolution B2 (2012)"
+        },
+        {
+          "label": "Airliner speed, as given",
+          "value": 900,
+          "unit": "km/h",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Problem statement"
+        }
+      ],
+      "summary": "149,597,870.7 ÷ 900 ≈ 166,220 hours ≈ 6,926 days, almost 19 years. Light covers the same distance in 8 minutes 19 seconds."
+    }
+  },
+  "tb-v6-earths-to-moon": {
+    "prompt": "Imagine lining up Earths side by side, from our planet all the way to the Moon. How many Earths would fit in that gap? Use the average distance.",
+    "cardPrompt": "How many Earths fit in a row between us and the Moon?",
+    "unit": "Earths",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Mean distance to the Moon",
+          "value": 384400,
+          "unit": "km",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        },
+        {
+          "label": "Earth's mean diameter (2 × 6,371 km)",
+          "value": 12742,
+          "unit": "km",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "384,400 ÷ 12,742 ≈ 30.2 Earths. Light crosses that gap in about 1.3 seconds."
+    }
+  },
+  "tb-v6-iss-orbits": {
+    "prompt": "The International Space Station circles the Earth non-stop. How many full orbits does it complete in one day?",
+    "cardPrompt": "How many times a day does the ISS circle the Earth?",
+    "unit": "orbits",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Orbits of Earth per day",
+          "value": 16,
+          "unit": "orbits",
+          "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "sourceTitle": "NASA - Space Station Facts and Figures"
+        }
+      ],
+      "summary": "About 16 orbits: one lap takes roughly an hour and a half. The crew sees 16 sunrises and 16 sunsets every day."
+    }
+  },
+  "tb-v6-moon-scale": {
+    "prompt": "A person steps on bathroom scales on Earth and they show 70 kg. How many kilograms would the same scales show on the Moon?",
+    "cardPrompt": "What would scales showing 70 kg read on the Moon?",
+    "unit": "kg",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Surface gravity on Earth",
+          "value": 9.8,
+          "unit": "m/s²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Surface gravity on the Moon",
+          "value": 1.62,
+          "unit": "m/s²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        }
+      ],
+      "summary": "Scales measure the pull of gravity: 70 × 1.62 ÷ 9.8 ≈ 11.6 kg. Your mass stays the same; the Moon just pulls 6 times weaker."
+    }
+  },
+  "tb-v6-water-surface": {
+    "prompt": "Looking at the whole planet, what share of Earth's surface is covered by water? Answer in percent.",
+    "cardPrompt": "What percent of Earth's surface is water?",
+    "unit": "%",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Share of Earth's surface covered by water",
+          "value": 71,
+          "unit": "%",
+          "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+          "sourceTitle": "USGS - How Much Water is There on Earth?"
+        }
+      ],
+      "summary": "About 71% of the surface is water. Almost all of it is salty: the oceans hold about 96.5% of all the water on the planet."
+    }
+  },
+  "tb-v6-mars-year": {
+    "prompt": "Mars orbits the Sun farther out and more slowly than Earth. How many Earth days does one year on Mars last?",
+    "cardPrompt": "How many Earth days is a year on Mars?",
+    "unit": "days",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Mars's orbital period around the Sun",
+          "value": 686.98,
+          "unit": "days",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "sourceTitle": "NASA - Mars Fact Sheet"
+        }
+      ],
+      "summary": "Almost 687 days, or 1.88 Earth years. Someone who is 19 on Earth would be just over 10 on Mars."
+    }
+  },
+  "tb-v6-liberty-burj": {
+    "prompt": "How many Statues of Liberty, pedestal included, would you have to stack to match the Burj Khalifa, the world's tallest building?",
+    "cardPrompt": "How many Statues of Liberty stacked equal the Burj Khalifa?",
+    "unit": "statues",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Height of the Burj Khalifa",
+          "value": 828,
+          "unit": "m",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
+          "sourceTitle": "Wikipedia - Burj Khalifa"
+        },
+        {
+          "label": "Statue of Liberty, ground to torch",
+          "value": 93,
+          "unit": "m",
+          "sourceUrl": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "sourceTitle": "National Park Service - Statue Statistics"
+        }
+      ],
+      "summary": "828 ÷ 93 ≈ 8.9 statues. Without the pedestal the statue is 46 m tall, so you would need 18."
+    }
+  },
+  "tb-v6-earth-speed": {
+    "prompt": "The Earth flies around the Sun and takes us along. How fast, in kilometres per hour, are we all racing along the orbit?",
+    "cardPrompt": "How fast does the Earth fly around the Sun?",
+    "unit": "km/h",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Earth's mean orbital velocity",
+          "value": 29.78,
+          "unit": "km/s",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "29.78 km/s × 3,600 ≈ 107,200 km/h. That is about 120 times faster than a passenger jet."
+    }
+  },
+  "tb-v6-equator-car": {
+    "prompt": "Imagine a road running right along the equator. How many days would it take to drive all the way round at 100 km/h without a single stop?",
+    "cardPrompt": "How many days to drive around the equator?",
+    "unit": "days",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Earth's equatorial radius",
+          "value": 6378.137,
+          "unit": "km",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Car speed, as given",
+          "value": 100,
+          "unit": "km/h",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Problem statement"
+        }
+      ],
+      "summary": "The equator is 2 × π × 6,378 ≈ 40,075 km long. 40,075 ÷ 100 ≈ 401 hours, almost 17 days."
+    }
+  },
+  "tb-v6-jupiter-earths": {
+    "prompt": "Jupiter is bigger than all the other planets in the Solar System. How many Earths would fit inside it by volume?",
+    "cardPrompt": "How many Earths fit inside Jupiter by volume?",
+    "unit": "Earths",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Jupiter's volume in Earth volumes",
+          "value": 1321,
+          "unit": "times",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "sourceTitle": "NASA - Jupiter Fact Sheet"
+        }
+      ],
+      "summary": "About 1,321 Earths. Yet Jupiter is only 318 times heavier than Earth: it is made mostly of light hydrogen and helium."
+    }
+  },
+  "tb-v6-thunder-km": {
+    "prompt": "Lightning strikes exactly one kilometre away. How many seconds after the flash will you hear the thunder? The air is warm, about 20 °C.",
+    "cardPrompt": "How many seconds until thunder from 1 km away?",
+    "unit": "seconds",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Speed of sound in air at 20 °C",
+          "value": 343,
+          "unit": "m/s",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B7%D0%B2%D1%83%D0%BA%D0%B0",
+          "sourceTitle": "Wikipedia - Speed of sound"
+        },
+        {
+          "label": "Distance to the lightning, as given",
+          "value": 1000,
+          "unit": "m",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Problem statement"
+        }
+      ],
+      "summary": "1,000 ÷ 343 ≈ 2.9 seconds. Hence the rule: count the seconds between flash and thunder and divide by 3 to get the distance in kilometres."
+    }
+  },
+  "tb-v6-bolt-speed": {
+    "prompt": "Usain Bolt ran 100 metres in 9.58 seconds, a world record that has stood since 2009. What was his average speed in kilometres per hour?",
+    "cardPrompt": "How fast was Usain Bolt's record run?",
+    "unit": "km/h",
+    "explanation": {
+      "steps": [
+        {
+          "label": "100 m world record (Usain Bolt, 2009)",
+          "value": 9.58,
+          "unit": "s",
+          "sourceUrl": "https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/men/senior",
+          "sourceTitle": "World Athletics - 100 metres men"
+        }
+      ],
+      "summary": "100 ÷ 9.58 ≈ 10.44 m/s; times 3.6 gives 37.6 km/h. On the fastest stretch of the race he hit almost 45 km/h."
+    }
+  },
+  "tb-v6-mercury-day": {
+    "prompt": "On Mercury a solar day, from one sunrise to the next, drags on for a very long time. How many Earth days does it last?",
+    "cardPrompt": "How many Earth days is one day on Mercury?",
+    "unit": "days",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Length of a solar day on Mercury",
+          "value": 4222.6,
+          "unit": "hours",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "sourceTitle": "NASA - Mercury Fact Sheet"
+        }
+      ],
+      "summary": "4,222.6 ÷ 24 ≈ 176 Earth days. A year on Mercury is only 88 days, so a single day there lasts two of its years."
+    }
+  },
+  "tb-v6-sun-mass": {
+    "prompt": "Picture giant scales: the Sun on one pan, Earth-sized planets piled on the other. How many such planets would it take to balance them?",
+    "cardPrompt": "How many Earths weigh as much as the Sun?",
+    "unit": "Earths",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Mass of the Sun",
+          "value": 1988500,
+          "unit": "×10²⁴ kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "sourceTitle": "NASA - Sun Fact Sheet"
+        },
+        {
+          "label": "Mass of the Earth",
+          "value": 5.9722,
+          "unit": "×10²⁴ kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "1,988,500 ÷ 5.9722 ≈ 333,000 Earths. The Sun holds 99.8% of the mass of the entire Solar System."
+    }
   }
 }

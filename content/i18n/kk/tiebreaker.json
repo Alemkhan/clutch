@@ -1141,5 +1141,292 @@
       ],
       "summary": "149 597 870,7 ÷ 299 792,458 ≈ 499 с ≈ 8,3 минут. Күн сөнсе, біз бұл туралы тек 8 минуттан кейін білер едік."
     }
+  },
+  "tb-v6-plane-sun": {
+    "prompt": "Күнге кәдімгі ұшақпен сағатына 900 км жылдамдықпен, қонбай әрі жанармай құймай ұшуға болса, сапар неше жылға созылар еді? Орташа қашықтықты ал.",
+    "cardPrompt": "Күнге ұшақпен неше жыл ұшу керек?",
+    "unit": "жыл",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Күнге дейінгі орташа қашықтық",
+          "value": 149597870.7,
+          "unit": "км",
+          "sourceUrl": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+          "sourceTitle": "IAU, B2 қарары (2012)"
+        },
+        {
+          "label": "Шарт бойынша ұшақ жылдамдығы",
+          "value": 900,
+          "unit": "км/сағ",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Есептің шарты"
+        }
+      ],
+      "summary": "149 597 870,7 ÷ 900 ≈ 166 220 сағат ≈ 6926 тәулік, яғни 19 жылға жуық. Жарық бұл жолды 8 минут 19 секундта жүріп өтеді."
+    }
+  },
+  "tb-v6-earths-to-moon": {
+    "prompt": "Жерлерді тығыз қатар етіп, біздің планетадан Айға дейін тізеді деп елестет. Осы аралыққа қанша Жер сыяды? Орташа қашықтықты ал.",
+    "cardPrompt": "Айға дейін қатарға қанша Жер сыяды?",
+    "unit": "Жер",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Айға дейінгі орташа қашықтық",
+          "value": 384400,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        },
+        {
+          "label": "Жердің орташа диаметрі (2 × 6371 км)",
+          "value": 12742,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "384 400 ÷ 12 742 ≈ 30,2 Жер. Жарық бұл аралықты шамамен 1,3 секундта ұшып өтеді."
+    }
+  },
+  "tb-v6-iss-orbits": {
+    "prompt": "Халықаралық ғарыш станциясы Жерді үздіксіз айналып жүреді. Ол бір тәулікте неше толық айналым жасайды?",
+    "cardPrompt": "ХҒС Жерді тәулігіне неше рет айналады?",
+    "unit": "айналым",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Тәулігіне Жерді айналу саны",
+          "value": 16,
+          "unit": "айналым",
+          "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "sourceTitle": "NASA - Space Station Facts and Figures"
+        }
+      ],
+      "summary": "Шамамен 16 айналым: бір айналым бір жарым сағаттай уақыт алады. Экипаж тәулігіне 16 күннің шығуын және 16 батуын көреді."
+    }
+  },
+  "tb-v6-moon-scale": {
+    "prompt": "Адам Жерде еденге қоятын таразыға шыққанда, ол 70 кг көрсетеді. Дәл сол таразы Айда неше килограмм көрсетер еді?",
+    "cardPrompt": "70 кг көрсеткен таразы Айда қанша көрсетеді?",
+    "unit": "кг",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Жердегі еркін түсу үдеуі",
+          "value": 9.8,
+          "unit": "м/с²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Айдағы еркін түсу үдеуі",
+          "value": 1.62,
+          "unit": "м/с²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        }
+      ],
+      "summary": "Таразы тартылыс күшін өлшейді: 70 × 1,62 ÷ 9,8 ≈ 11,6 кг. Адамның массасы өзгермейді, тек Ай 6 есе әлсіз тартады."
+    }
+  },
+  "tb-v6-water-surface": {
+    "prompt": "Жерге тұтас қарасақ, оның бетінің қандай бөлігін су алып жатыр? Пайызбен жауап бер.",
+    "cardPrompt": "Жер бетінің неше пайызы сумен жабылған?",
+    "unit": "%",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Жер бетінің сумен жабылған үлесі",
+          "value": 71,
+          "unit": "%",
+          "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+          "sourceTitle": "USGS - How Much Water is There on Earth?"
+        }
+      ],
+      "summary": "Жер бетінің шамамен 71 %-ын су алып жатыр. Оның басым бөлігі тұзды: мұхиттарда планетадағы барлық судың 96,5 %-ға жуығы бар."
+    }
+  },
+  "tb-v6-mars-year": {
+    "prompt": "Марс Күнді Жерден алысырақ әрі баяуырақ айналады. Марстағы бір жыл неше жер тәулігіне созылады?",
+    "cardPrompt": "Марстағы бір жыл неше жер тәулігі?",
+    "unit": "тәулік",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Марстың Күнді айналу кезеңі",
+          "value": 686.98,
+          "unit": "тәулік",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "sourceTitle": "NASA - Mars Fact Sheet"
+        }
+      ],
+      "summary": "687 тәулікке жуық, бұл 1,88 жер жылы. Жерде 19 жаста адам Марста 10 жастан сәл асқан болар еді."
+    }
+  },
+  "tb-v6-liberty-burj": {
+    "prompt": "Әлемдегі ең биік ғимарат Бурдж-Халифамен теңесу үшін тұғырымен қоса неше Азаттық мүсінін бірінің үстіне бірін қою керек?",
+    "cardPrompt": "Бурдж-Халифаға неше Азаттық мүсіні теңеседі?",
+    "unit": "мүсін",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Бурдж-Халифаның биіктігі",
+          "value": 828,
+          "unit": "м",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
+          "sourceTitle": "Уикипедия - Бурдж-Халифа"
+        },
+        {
+          "label": "Азаттық мүсіні, жерден алауға дейін",
+          "value": 93,
+          "unit": "м",
+          "sourceUrl": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "sourceTitle": "National Park Service - Statue Statistics"
+        }
+      ],
+      "summary": "828 ÷ 93 ≈ 8,9 мүсін. Тұғырсыз мүсіннің биіктігі 46 м, онда 18 мүсін керек болар еді."
+    }
+  },
+  "tb-v6-earth-speed": {
+    "prompt": "Жер Күнді айналып ұшып жүр, біз де онымен бірге. Біз орбита бойымен сағатына неше километр жылдамдықпен зымырап барамыз?",
+    "cardPrompt": "Жер Күнді қандай жылдамдықпен айналады?",
+    "unit": "км/сағ",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Жердің орташа орбиталық жылдамдығы",
+          "value": 29.78,
+          "unit": "км/с",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "29,78 км/с × 3600 ≈ 107 200 км/сағ. Бұл жолаушылар ұшағынан шамамен 120 есе жылдам."
+    }
+  },
+  "tb-v6-equator-car": {
+    "prompt": "Жерді дәл экватор бойымен айналатын жол бар деп елестет. Онымен сағатына 100 км жылдамдықпен бір рет те тоқтамай жүрсе, неше тәулік кетеді?",
+    "cardPrompt": "Экваторды көлікпен айналып шығуға неше тәулік керек?",
+    "unit": "тәулік",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Жердің экваторлық радиусы",
+          "value": 6378.137,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Шарт бойынша көлік жылдамдығы",
+          "value": 100,
+          "unit": "км/сағ",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Есептің шарты"
+        }
+      ],
+      "summary": "Экватордың ұзындығы 2 × π × 6378 ≈ 40 075 км. 40 075 ÷ 100 ≈ 401 сағат, яғни 17 тәулікке жуық."
+    }
+  },
+  "tb-v6-jupiter-earths": {
+    "prompt": "Юпитер Күн жүйесіндегі басқа планеталардың бәрінен үлкен. Көлемі бойынша оның ішіне қанша Жер сыяр еді?",
+    "cardPrompt": "Юпитерге көлемі бойынша қанша Жер сыяды?",
+    "unit": "Жер",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Юпитер көлемі Жер көлемімен",
+          "value": 1321,
+          "unit": "есе",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "sourceTitle": "NASA - Jupiter Fact Sheet"
+        }
+      ],
+      "summary": "Шамамен 1321 Жер. Ал массасы бойынша Юпитер Жерден небәрі 318 есе ауыр: ол негізінен жеңіл сутек пен гелийден тұрады."
+    }
+  },
+  "tb-v6-thunder-km": {
+    "prompt": "Найзағай сенен дәл бір километр жерге түсті. Жарқылдан кейін неше секундта күннің күркірегенін естисің? Ауа жылы, шамамен 20 °C.",
+    "cardPrompt": "1 км жердегі найзағайдың күркірі неше секундта жетеді?",
+    "unit": "секунд",
+    "explanation": {
+      "steps": [
+        {
+          "label": "20 °C кезінде ауадағы дыбыс жылдамдығы",
+          "value": 343,
+          "unit": "м/с",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B7%D0%B2%D1%83%D0%BA%D0%B0",
+          "sourceTitle": "Уикипедия - Дыбыс жылдамдығы"
+        },
+        {
+          "label": "Шарт бойынша найзағайға дейінгі қашықтық",
+          "value": 1000,
+          "unit": "м",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Есептің шарты"
+        }
+      ],
+      "summary": "1000 ÷ 343 ≈ 2,9 секунд. Осыдан ереже: жарқылдан күркіреуге дейінгі секундтарды санап, 3-ке бөл, километрмен қашықтық шығады."
+    }
+  },
+  "tb-v6-bolt-speed": {
+    "prompt": "Усэйн Болт 100 метрді 9,58 секундта жүгіріп өтті, бұл әлемдік рекорд 2009 жылдан бері тұр. Ол сағатына орташа неше километр жылдамдықпен жүгірді?",
+    "cardPrompt": "Усэйн Болт рекордта қандай жылдамдықпен жүгірді?",
+    "unit": "км/сағ",
+    "explanation": {
+      "steps": [
+        {
+          "label": "100 м-ге әлемдік рекорд (Усэйн Болт, 2009)",
+          "value": 9.58,
+          "unit": "с",
+          "sourceUrl": "https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/men/senior",
+          "sourceTitle": "World Athletics - 100 metres men"
+        }
+      ],
+      "summary": "100 ÷ 9,58 ≈ 10,44 м/с, 3,6-ға көбейтсек, 37,6 км/сағ шығады. Жарыстың ең жылдам бөлігінде ол 45 км/сағ-қа жуық жылдамдыққа жетті."
+    }
+  },
+  "tb-v6-mercury-day": {
+    "prompt": "Меркурийде бір күн шығудан келесі күн шығуға дейінгі күн тәулігі өте ұзаққа созылады. Ол неше жер тәулігіне тең?",
+    "cardPrompt": "Меркурийдегі бір тәулік неше жер тәулігі?",
+    "unit": "тәулік",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Меркурийдегі күн тәулігінің ұзақтығы",
+          "value": 4222.6,
+          "unit": "сағат",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "sourceTitle": "NASA - Mercury Fact Sheet"
+        }
+      ],
+      "summary": "4222,6 ÷ 24 ≈ 176 жер тәулігі. Ал Меркурийдегі жыл небәрі 88 тәулік, сондықтан оның бір тәулігі екі жылға созылады."
+    }
+  },
+  "tb-v6-sun-mass": {
+    "prompt": "Алып таразыны елестет: бір табағында Күн, екіншісіне Жердей планеталарды салады. Теңесу үшін осындай қанша планета керек?",
+    "cardPrompt": "Күн қанша Жердің салмағына тең?",
+    "unit": "Жер",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Күннің массасы",
+          "value": 1988500,
+          "unit": "×10²⁴ кг",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "sourceTitle": "NASA - Sun Fact Sheet"
+        },
+        {
+          "label": "Жердің массасы",
+          "value": 5.9722,
+          "unit": "×10²⁴ кг",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "1 988 500 ÷ 5,9722 ≈ 333 000 Жер. Күнде бүкіл Күн жүйесі массасының 99,8 %-ы жиналған."
+    }
   }
 }

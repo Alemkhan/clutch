@@ -1,0 +1,359 @@
+[
+  {
+    "id": "tb-v6-plane-sun",
+    "prompt": "Если бы до Солнца можно было долететь на обычном лайнере со скоростью 900 км/ч, без посадок и дозаправок, сколько лет длился бы полёт? Расстояние бери среднее.",
+    "cardPrompt": "Сколько лет лететь на самолёте до Солнца?",
+    "unit": "лет",
+    "answer": 19,
+    "sourceUrl": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-04",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Среднее расстояние до Солнца",
+          "value": 149597870.7,
+          "unit": "км",
+          "sourceUrl": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+          "sourceTitle": "IAU, резолюция B2 (2012)"
+        },
+        {
+          "label": "Скорость лайнера по условию",
+          "value": 900,
+          "unit": "км/ч",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Условие задачи"
+        }
+      ],
+      "summary": "149 597 870,7 ÷ 900 ≈ 166 220 часов ≈ 6926 суток, то есть почти 19 лет. Свет проходит этот путь за 8 минут 19 секунд."
+    }
+  },
+  {
+    "id": "tb-v6-earths-to-moon",
+    "prompt": "Представь, что Земли выкладывают в ряд вплотную, от нашей планеты до самой Луны. Сколько Земель поместится в этот промежуток? Расстояние бери среднее.",
+    "cardPrompt": "Сколько Земель уложится в ряд до Луны?",
+    "unit": "Земель",
+    "answer": 30.2,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-05",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Среднее расстояние до Луны",
+          "value": 384400,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        },
+        {
+          "label": "Средний диаметр Земли (2 × 6371 км)",
+          "value": 12742,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "384 400 ÷ 12 742 ≈ 30,2 Земли. Свет пролетает это расстояние примерно за 1,3 секунды."
+    }
+  },
+  {
+    "id": "tb-v6-iss-orbits",
+    "prompt": "Международная космическая станция всё время кружит вокруг Земли. Сколько полных витков она делает за одни сутки?",
+    "cardPrompt": "Сколько раз МКС облетает Землю за сутки?",
+    "unit": "витков",
+    "answer": 16,
+    "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-06",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Витков вокруг Земли за сутки",
+          "value": 16,
+          "unit": "витков",
+          "sourceUrl": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "sourceTitle": "NASA - Space Station Facts and Figures"
+        }
+      ],
+      "summary": "Около 16 витков: один оборот занимает примерно полтора часа. Экипаж за сутки видит 16 рассветов и 16 закатов."
+    }
+  },
+  {
+    "id": "tb-v6-moon-scale",
+    "prompt": "Человек встаёт на напольные весы на Земле, и они показывают 70 кг. Сколько килограммов покажут те же весы на Луне?",
+    "cardPrompt": "Сколько покажут весы на Луне вместо 70 кг?",
+    "unit": "кг",
+    "answer": 11.6,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-07",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Ускорение свободного падения на Земле",
+          "value": 9.8,
+          "unit": "м/с²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Ускорение свободного падения на Луне",
+          "value": 1.62,
+          "unit": "м/с²",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "sourceTitle": "NASA - Moon Fact Sheet"
+        }
+      ],
+      "summary": "Весы измеряют силу притяжения: 70 × 1,62 ÷ 9,8 ≈ 11,6 кг. Масса человека не меняется, просто Луна притягивает в 6 раз слабее."
+    }
+  },
+  {
+    "id": "tb-v6-water-surface",
+    "prompt": "Если посмотреть на Землю целиком, какая часть её поверхности покрыта водой? Ответь в процентах.",
+    "cardPrompt": "Сколько процентов поверхности Земли покрыто водой?",
+    "unit": "%",
+    "answer": 71,
+    "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-08",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Доля поверхности Земли, покрытая водой",
+          "value": 71,
+          "unit": "%",
+          "sourceUrl": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+          "sourceTitle": "USGS - How Much Water is There on Earth?"
+        }
+      ],
+      "summary": "Около 71 % поверхности занимает вода. Почти вся она солёная: в океанах примерно 96,5 % всей воды на планете."
+    }
+  },
+  {
+    "id": "tb-v6-mars-year",
+    "prompt": "Марс движется вокруг Солнца дальше и медленнее Земли. Сколько земных суток длится один год на Марсе?",
+    "cardPrompt": "Сколько земных суток длится год на Марсе?",
+    "unit": "суток",
+    "answer": 687,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-09",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Период обращения Марса вокруг Солнца",
+          "value": 686.98,
+          "unit": "суток",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "sourceTitle": "NASA - Mars Fact Sheet"
+        }
+      ],
+      "summary": "Почти 687 суток, это 1,88 земного года. Тому, кому на Земле 19 лет, на Марсе было бы чуть больше 10."
+    }
+  },
+  {
+    "id": "tb-v6-liberty-burj",
+    "prompt": "Сколько статуй Свободы вместе с постаментом нужно поставить друг на друга, чтобы сравняться с Бурдж-Халифой, самым высоким зданием в мире?",
+    "cardPrompt": "Сколько статуй Свободы в стопке сравняются с Бурдж-Халифой?",
+    "unit": "статуй",
+    "answer": 8.9,
+    "sourceUrl": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-10",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Высота Бурдж-Халифы",
+          "value": 828,
+          "unit": "м",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
+          "sourceTitle": "Википедия - Бурдж-Халифа"
+        },
+        {
+          "label": "Статуя Свободы от земли до факела",
+          "value": 93,
+          "unit": "м",
+          "sourceUrl": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "sourceTitle": "National Park Service - Statue Statistics"
+        }
+      ],
+      "summary": "828 ÷ 93 ≈ 8,9 статуи. Без постамента статуя высотой 46 м, и их понадобилось бы 18."
+    }
+  },
+  {
+    "id": "tb-v6-earth-speed",
+    "prompt": "Земля летит вокруг Солнца, и мы вместе с ней. С какой скоростью, в километрах в час, мы все мчимся по орбите?",
+    "cardPrompt": "С какой скоростью Земля летит вокруг Солнца?",
+    "unit": "км/ч",
+    "answer": 107208,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-11",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Средняя орбитальная скорость Земли",
+          "value": 29.78,
+          "unit": "км/с",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "29,78 км/с × 3600 ≈ 107 200 км/ч. Это примерно в 120 раз быстрее пассажирского самолёта."
+    }
+  },
+  {
+    "id": "tb-v6-equator-car",
+    "prompt": "Представь дорогу вокруг Земли точно по экватору. Сколько суток ехать по ней на машине со скоростью 100 км/ч без единой остановки?",
+    "cardPrompt": "Сколько суток ехать на машине вокруг экватора?",
+    "unit": "суток",
+    "answer": 16.7,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-12",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Экваториальный радиус Земли",
+          "value": 6378.137,
+          "unit": "км",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        },
+        {
+          "label": "Скорость машины по условию",
+          "value": 100,
+          "unit": "км/ч",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Условие задачи"
+        }
+      ],
+      "summary": "Длина экватора 2 × π × 6378 ≈ 40 075 км. 40 075 ÷ 100 ≈ 401 час, то есть почти 17 суток."
+    }
+  },
+  {
+    "id": "tb-v6-jupiter-earths",
+    "prompt": "Юпитер больше всех остальных планет Солнечной системы. Сколько Земель поместилось бы внутри него, если считать по объёму?",
+    "cardPrompt": "Сколько Земель поместится в Юпитер по объёму?",
+    "unit": "Земель",
+    "answer": 1321,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-13",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Объём Юпитера в объёмах Земли",
+          "value": 1321,
+          "unit": "раз",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "sourceTitle": "NASA - Jupiter Fact Sheet"
+        }
+      ],
+      "summary": "Около 1321 Земли. А по массе Юпитер тяжелее Земли всего в 318 раз: он в основном состоит из лёгких водорода и гелия."
+    }
+  },
+  {
+    "id": "tb-v6-thunder-km",
+    "prompt": "Молния ударила ровно в километре от тебя. Через сколько секунд после вспышки ты услышишь гром? Воздух тёплый, около 20 °C.",
+    "cardPrompt": "Через сколько секунд долетит гром от молнии в 1 км?",
+    "unit": "секунд",
+    "answer": 2.9,
+    "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B7%D0%B2%D1%83%D0%BA%D0%B0",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-14",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Скорость звука в воздухе при 20 °C",
+          "value": 343,
+          "unit": "м/с",
+          "sourceUrl": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C_%D0%B7%D0%B2%D1%83%D0%BA%D0%B0",
+          "sourceTitle": "Википедия - Скорость звука"
+        },
+        {
+          "label": "Расстояние до молнии по условию",
+          "value": 1000,
+          "unit": "м",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+          "sourceTitle": "Условие задачи"
+        }
+      ],
+      "summary": "1000 ÷ 343 ≈ 2,9 секунды. Отсюда правило: посчитай секунды от вспышки до грома и раздели на 3, получится расстояние в километрах."
+    }
+  },
+  {
+    "id": "tb-v6-bolt-speed",
+    "prompt": "Усэйн Болт пробежал 100 метров за 9,58 секунды, и этот мировой рекорд держится с 2009 года. С какой средней скоростью в километрах в час он бежал?",
+    "cardPrompt": "С какой скоростью бежал Усэйн Болт на рекорде?",
+    "unit": "км/ч",
+    "answer": 37.6,
+    "sourceUrl": "https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/men/senior",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-15",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Мировой рекорд на 100 м (Усэйн Болт, 2009)",
+          "value": 9.58,
+          "unit": "с",
+          "sourceUrl": "https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/men/senior",
+          "sourceTitle": "World Athletics - 100 metres men"
+        }
+      ],
+      "summary": "100 ÷ 9,58 ≈ 10,44 м/с, умножаем на 3,6 и получаем 37,6 км/ч. На самом быстром отрезке забега он разгонялся почти до 45 км/ч."
+    }
+  },
+  {
+    "id": "tb-v6-mercury-day",
+    "prompt": "На Меркурии солнечные сутки, от одного восхода Солнца до следующего, тянутся очень долго. Сколько земных суток они длятся?",
+    "cardPrompt": "Сколько земных суток длятся сутки на Меркурии?",
+    "unit": "суток",
+    "answer": 176,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-16",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Солнечные сутки на Меркурии",
+          "value": 4222.6,
+          "unit": "часов",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "sourceTitle": "NASA - Mercury Fact Sheet"
+        }
+      ],
+      "summary": "4222,6 ÷ 24 ≈ 176 земных суток. А год на Меркурии длится всего 88 суток, так что одни его сутки тянутся два года."
+    }
+  },
+  {
+    "id": "tb-v6-sun-mass",
+    "prompt": "Представь огромные весы: на одной чаше Солнце, на другую кладут планеты весом с Землю. Сколько таких планет понадобится для равновесия?",
+    "cardPrompt": "Сколько Земель весят как Солнце?",
+    "unit": "Земель",
+    "answer": 333000,
+    "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+    "asOfDate": "2026-12-04",
+    "activeDate": "2026-12-17",
+    "explanation": {
+      "steps": [
+        {
+          "label": "Масса Солнца",
+          "value": 1988500,
+          "unit": "×10²⁴ кг",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "sourceTitle": "NASA - Sun Fact Sheet"
+        },
+        {
+          "label": "Масса Земли",
+          "value": 5.9722,
+          "unit": "×10²⁴ кг",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "sourceTitle": "NASA - Earth Fact Sheet"
+        }
+      ],
+      "summary": "1 988 500 ÷ 5,9722 ≈ 333 000 Земель. В Солнце собрано 99,8 % массы всей Солнечной системы."
+    }
+  }
+]
